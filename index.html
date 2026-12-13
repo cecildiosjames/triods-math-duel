@@ -18,6 +18,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Triods Math Duel</title>
 <style>
 :root{
@@ -201,6 +202,60 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
 #tourOv td small{display:block;color:#8aa0ab;font-size:11px}
 #tourOv .champ{text-align:center;font-size:44px;animation:winPop .9s cubic-bezier(.2,1.6,.4,1) both}
 #tourOv .btnrow{display:flex;gap:8px;margin-top:14px}#tourOv .btnrow button{margin-top:0}
+#examOv{align-items:stretch;justify-content:stretch;padding:0;background:var(--bg);z-index:30}
+#examBox{width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));color:var(--ink)}
+#examBox>*{max-width:600px;margin-left:auto;margin-right:auto}
+#examBox h2{margin:0 0 4px;font-size:24px}
+#examBox h4{margin:18px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8aa0ab}
+#examBox .xsub{margin:0 0 6px;font-size:13px;color:#8aa0ab;line-height:1.5}
+#examBox .xrow{display:flex;flex-wrap:wrap;gap:8px}
+#examBox .xchip{min-height:42px;padding:0 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:650;font-size:15px;cursor:pointer}
+#examBox .xchip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#examBox .xcls .xchip{min-width:50px;padding:0}
+#examBox .xin{width:100%;min-height:50px;box-sizing:border-box;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:18px;-webkit-user-select:text;user-select:text}
+#examBox .xbtn{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#examBox .xbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#examBox .xbtn:disabled{opacity:.4}
+#examBox .xbtn.sm{display:inline-block;width:auto;min-height:38px;padding:0 14px;margin:0;font-size:14px}
+#examBox .xtop{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+#examBox .xtop .xbtn{margin:0}
+#examBox .xrun{position:sticky;top:calc(-16px - env(safe-area-inset-top));z-index:3;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-top:calc(-16px - env(safe-area-inset-top))}
+#examBox .xmeta{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;gap:8px}
+#examBox .xtime{font-variant-numeric:tabular-nums;font-size:20px;color:var(--accent)}
+#examBox .xtime.low{color:var(--bad)}
+#examBox .xprog{height:5px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}#examBox .xprog i{display:block;height:100%;background:var(--accent)}
+#examBox .xq{margin:18px 0;font-weight:800;font-size:26px;line-height:1.3;white-space:pre-wrap;word-break:break-word}
+#examBox .xmk{font-size:12px;color:#8aa0ab;font-weight:600}
+#examBox .xopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:8px 14px;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:20px;text-align:left;cursor:pointer}
+#examBox .xopt b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
+#examBox .xopt[aria-pressed=true]{border-color:var(--accent);background:var(--p1-soft)}
+#examBox .xopt[aria-pressed=true] b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#examBox .xnav{display:flex;gap:10px;margin-top:16px}#examBox .xnav .xbtn{margin-top:0}
+#examBox .xpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0}
+#examBox .xpal button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#examBox .xpal button.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#examBox .xpal button.f{box-shadow:inset 0 0 0 3px #ffd60a}
+#examBox .xpal button.c{outline:2px solid #fff;outline-offset:2px}
+#examBox .xhero{text-align:center;padding:16px 0 4px}
+#examBox .xhero .big{font-size:56px;font-weight:800;color:var(--accent);line-height:1}
+#examBox .xhero .of{font-size:18px;color:#8aa0ab;font-weight:700}
+#examBox .xstats{display:flex;gap:8px;margin:12px 0}
+#examBox .xstat{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12px;color:#8aa0ab}
+#examBox .xstat b{display:block;font-size:22px;color:var(--ink)}
+#examBox .xch{padding:12px 0;border-bottom:1px solid var(--line)}
+#examBox .xch .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+#examBox .xch .l1 span:last-child{white-space:nowrap}
+#examBox .xch .bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 4px;overflow:hidden}
+#examBox .xch .bar i{display:block;height:100%;border-radius:4px}
+#examBox .xch small{color:#8aa0ab;font-size:12px}
+#examBox .pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:800;margin-left:6px;color:#000}
+#examBox .st-w{background:#ef4444;color:#fff}#examBox .st-a{background:#ffd60a}#examBox .st-s{background:#22c55e}
+#examBox .xrev{padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px}
+#examBox .xrev .q{font-weight:800;white-space:pre-wrap;margin-bottom:6px}
+#examBox .xrev .bad{color:#ef4444;font-weight:700}#examBox .xrev .ok{color:#22c55e;font-weight:700}
+#examBox .xli{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#examBox .xli small{display:block;color:#8aa0ab;font-size:12px}
+#examBox .xli .r{font-weight:800;color:var(--accent);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -295,8 +350,9 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     </div>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
+    <button class="start alt hofBtn" id="examBtn">📝 Chapter test (exam)</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 17</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 18</small>
   </div>
 </main>
 
@@ -348,6 +404,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
 <div class="overlay" id="tourOv" hidden style="z-index:30">
   <div class="dialog" id="tourBox"></div>
 </div>
+<div class="overlay" id="examOv" hidden><div id="examBox"></div></div>
 <div class="overlay" id="hofOv" hidden style="z-index:30">
   <div class="dialog">
     <h3>🏆 Toppers</h3>
@@ -1238,6 +1295,194 @@ function tRender(){
   $('#tEnd').onclick=()=>{if(confirm('End this tournament? The standings will be lost.')){T=null;TL=[];tSave();tRender();}};
 }
 $('#tourBtn').addEventListener('click',()=>{if(S.net!=='local'){S.net='local';save();renderSetup();}tRender();$('#tourOv').hidden=false;});
+/* ---------- exam mode: chapter-wise test with weak-area report ---------- */
+const EK='mathduel.exams.v1',EC='mathduel.exam.cfg',EP='mathduel.exam.cur';
+const XLV=['Easy','Medium','Hard','Expert','Mixed'],XNEG=[0,0.25,1/3,0.5],XNL=['Off','−¼','−⅓','−½'];
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const XMAX={add:5,sub:5,mul:7,div:7,avg:9,pct:10,sq:10,pow:10};   // basic topics are not school chapters in the senior classes
+const xChaps=cls=>CONCEPTS.filter(c=>c.from<=cls&&cls<=Math.min(c.to,XMAX[c.id]||c.to));
+const cname=id=>(CONCEPTS.find(c=>c.id===id)||{name:id}).name;
+let XV='setup',XC=null,XR=null,XP=null,xTick=null,XSel=null;
+const xDefault=()=>Object.assign({name:'',cls:S.cls,chap:null,n:20,lvl:1,marks:1,neg:0,mins:0},lsGet(EC,{}));
+function xFixChap(){const av=xChaps(XC.cls).map(c=>c.id);XC.chap=(XC.chap||av).filter(id=>av.includes(id));if(!XC.chap.length)XC.chap=av.slice();}
+const xDate=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const xMin=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const xSt=a=>a>=.8?['Strong','st-s','#22c55e']:a>=.5?['Average','st-a','#ffd60a']:['Weak — needs help','st-w','#ef4444'];
+const xAgg=list=>{const a={};list.forEach(r=>Object.keys(r.chap).forEach(id=>{const x=a[id]||(a[id]={q:0,c:0,w:0,s:0}),y=r.chap[id];x.q+=y.q;x.c+=y.c;x.w+=y.w;x.s+=y.s;}));return a;};
+const xRows=a=>Object.keys(a).map(id=>({id,...a[id],acc:a[id].q?a[id].c/a[id].q:0})).sort((p,q)=>p.acc-q.acc||q.q-p.q);
+const xTable=rows=>rows.map(r=>{const st=xSt(r.acc);return `<div class="xch"><div class="l1"><span>${hesc(cname(r.id))}<span class="pill ${st[1]}">${st[0]}</span></span><span>${r.c}/${r.q} · ${Math.round(r.acc*100)}%</span></div><div class="bar"><i style="width:${Math.round(r.acc*100)}%;background:${st[2]}"></i></div><small>✓ ${r.c} correct · ✗ ${r.w} wrong · ${r.s} skipped</small></div>`;}).join('')||'<p class="xsub">No data yet.</p>';
+/* exam distractors: for numeric answers use near-miss values students commonly pick (off by one, reversed digits, half/double, off by ten) */
+function xTrick(ans,wrong){
+  if(!/^-?\d+(\.\d+)?$/.test(ans))return wrong;
+  const dp=(ans.split('.')[1]||'').length,a=parseFloat(ans),st=Math.pow(10,-dp),fmt=v=>v.toFixed(dp);
+  const close=[a+st,a-st,a+2*st,a-2*st],far=[a+10*st,a-10*st,a*2];
+  if(dp===0&&Math.abs(a)>=10)far.push(parseInt(String(Math.abs(a)).split('').reverse().join(''),10)*(a<0?-1:1));
+  if(dp===0&&a%2===0&&Math.abs(a)>=4)far.push(a/2);
+  const ok=v=>v!==a&&isFinite(v)&&(a<0||v>=0)&&fmt(v)!==ans;
+  const pickN=(arr,n)=>shuffle(arr.filter(ok).map(fmt)).slice(0,n);
+  let out=pickN(close,2);
+  out=out.concat(pickN(far.filter(v=>!out.includes(fmt(v))),1));
+  wrong.forEach(w=>{if(out.length<3&&w!==ans&&!out.includes(w))out.push(w);});
+  return out.length>=3?out.slice(0,3):wrong;
+}
+function xBuild(cfg){
+  const ids=cfg.chap.slice(),qs=[],seen=new Set();let k=0,tries=0;
+  while(qs.length<cfg.n&&tries++<cfg.n*10){
+    const id=ids[k++%ids.length],lv=cfg.lvl===4?Math.floor(Math.random()*4):cfg.lvl;
+    const r=makeQ([id],cfg.cls,lv,null,seen);if(!r||seen.has(r.q))continue;seen.add(r.q);
+    const o=shuffle([r.ans].concat(xTrick(r.ans,r.wrong)));qs.push({id:r.id,q:r.q,o,a:o.indexOf(r.ans),p:-1,f:0});
+  }
+  return shuffle(qs);
+}
+function xScore(R){
+  let cor=0,wr=0,sk=0;const chap={};
+  R.qs.forEach(q=>{const c=chap[q.id]||(chap[q.id]={q:0,c:0,w:0,s:0});c.q++;if(q.p<0){sk++;c.s++;}else if(q.p===q.a){cor++;c.c++;}else{wr++;c.w++;}});
+  const m=R.cfg.marks,raw=cor*m-wr*m*XNEG[R.cfg.neg];
+  return {cor,wr,sk,chap,score:Math.round(raw*100)/100,max:R.qs.length*m};
+}
+function xReport(r){
+  const rows=xRows(r.chap),weak=rows.filter(x=>x.acc<.5).map(x=>cname(x.id));
+  return `Triods Math — Chapter test\n${r.name} · Class ${r.cls} · ${xDate(r.t)}\nScore: ${r.score}/${r.max} (${r.max?Math.round(r.score/r.max*100):0}%) · Correct ${r.cor} · Wrong ${r.wr} · Skipped ${r.sk} · Time ${xMin(r.taken)}\n\nChapter-wise:\n`+rows.map(x=>`• ${cname(x.id)}: ${x.c}/${x.q} (${Math.round(x.acc*100)}%) — ${xSt(x.acc)[0]}`).join('\n')+(weak.length?`\n\nNeeds help with: ${weak.join(', ')}`:'\n\nNo weak chapters in this test. Well done!');
+}
+function xShare(text){
+  if(navigator.share){navigator.share({text}).catch(()=>{});return;}
+  try{navigator.clipboard.writeText(text).then(()=>toast('Report copied'),()=>toast('Could not copy'));}catch(e){toast('Could not copy');}
+}
+const xHist=()=>lsGet(EK,[]);
+function xFinish(auto){
+  if(!XR)return;clearInterval(xTick);
+  const sc=xScore(XR),c=XR.cfg;
+  const rec={id:Date.now(),name:XR.name||'Student',t:Date.now(),cls:c.cls,lvl:c.lvl,marks:c.marks,neg:c.neg,n:XR.qs.length,mins:c.mins,taken:Math.round((Date.now()-XR.t0)/1000),score:sc.score,max:sc.max,cor:sc.cor,wr:sc.wr,sk:sc.sk,chap:sc.chap,qs:XR.qs.map(q=>({id:q.id,q:q.q,o:q.o,a:q.a,p:q.p}))};
+  const h=xHist();h.unshift(rec);h.forEach((r,i)=>{if(i>=40)delete r.qs;});lsSet(EK,h.slice(0,600));
+  lsSet(EP,null);XR=null;XSel=rec;XV='result';if(auto)toast("Time's up — exam submitted");xRender();
+}
+function xResume(){XR=lsGet(EP,null);if(XR&&XR.qs&&XR.qs.length){XV='resume';}else{XR=null;XV='setup';}}
+function xOpen(){XC=xDefault();xFixChap();XResume0();$('#examOv').hidden=false;xRender();}
+function XResume0(){xResume();}
+function xStartTimer(){
+  clearInterval(xTick);
+  xTick=setInterval(()=>{
+    if(!XR){clearInterval(xTick);return;}
+    const el=document.getElementById('xTime');if(!el)return;
+    if(XR.dl){const left=Math.ceil((XR.dl-Date.now())/1000);if(left<=0){xFinish(true);return;}el.textContent=xMin(left);el.classList.toggle('low',left<60);}
+    else el.textContent=xMin((Date.now()-XR.t0)/1000);
+  },500);
+}
+function xRender(){
+  const box=$('#examBox');if(!box)return;
+  const close='<button class="xbtn sm" data-x="close">✕ Close</button>';
+  if(XV==='resume'){
+    const done=XR.qs.filter(q=>q.p>=0).length;
+    box.innerHTML=`<div class="xtop"><h2>📝 Exam in progress</h2>${close}</div><p class="xsub">${hesc(XR.name||'Student')} · Class ${XR.cfg.cls} · ${done} of ${XR.qs.length} answered.</p><button class="xbtn main" data-x="resume">Resume exam</button><button class="xbtn" data-x="discard">Discard it and start a new one</button>`;return;
+  }
+  if(XV==='setup'){
+    const chs=xChaps(XC.cls),sel=new Set(XC.chap);
+    const chip=(k,v,label,on)=>`<button class="xchip" data-x="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+    box.innerHTML=`<div class="xtop"><h2>📝 Chapter test</h2>${close}</div>
+      <p class="xsub">Set the paper, hand the phone to the student, and get a report showing which chapters they are weak in.</p>
+      <h4>Student name</h4><input class="xin" id="xName" maxlength="24" placeholder="Student name" autocomplete="off" autocapitalize="words" value="${hesc(XC.name)}">
+      <h4>Class</h4><div class="xrow xcls">${[1,2,3,4,5,6,7,8,9,10,11,12].map(c=>chip('cls',c,c,XC.cls===c)).join('')}</div>
+      <h4>Chapters (${XC.chap.length} selected)</h4>
+      <div class="xrow" style="margin-bottom:8px"><button class="xbtn sm" data-x="chapAll">Select all</button><button class="xbtn sm" data-x="chapNone">Clear</button></div>
+      <div class="xrow">${chs.map(c=>chip('chap',c.id,hesc(c.name),sel.has(c.id))).join('')}</div>
+      <h4>Number of questions</h4><div class="xrow">${[10,15,20,25,30].map(n=>chip('n',n,n,XC.n===n)).join('')}</div>
+      <h4>Difficulty</h4><div class="xrow">${XLV.map((l,i)=>chip('lvl',i,l,XC.lvl===i)).join('')}</div>
+      <h4>Marks per question</h4><div class="xrow">${[1,2,3,4,5].map(m=>chip('marks',m,m,XC.marks===m)).join('')}</div>
+      <h4>Negative marking</h4><div class="xrow">${XNL.map((l,i)=>chip('neg',i,l,XC.neg===i)).join('')}</div>
+      <h4>Time limit</h4><div class="xrow">${[0,10,20,30,45,60].map(m=>chip('mins',m,m?m+' min':'None',XC.mins===m)).join('')}</div>
+      <p class="xsub" style="margin-top:12px">Total marks: <b>${XC.n*XC.marks}</b> · about ${Math.max(1,Math.round(XC.n/Math.max(1,XC.chap.length)))} question${XC.n/Math.max(1,XC.chap.length)>1.5?'s':''} per chapter</p>
+      <button class="xbtn main" data-x="start">Start exam</button>
+      <button class="xbtn" data-x="records">📊 Student records &amp; class report</button>`;
+    const nm=$('#xName');nm.addEventListener('input',()=>{XC.name=nm.value;});return;
+  }
+  if(XV==='run'){
+    const q=XR.qs[XR.i],N=XR.qs.length,answered=XR.qs.filter(x=>x.p>=0).length,last=XR.i===N-1;
+    box.innerHTML=`<div class="xrun"><div class="xmeta"><span>${hesc(XR.name||'Student')}</span><span class="xtime" id="xTime"></span></div>
+      <div class="xmeta" style="margin-top:6px;font-weight:600;color:#8aa0ab"><span>Question ${XR.i+1} of ${N}</span><span>${XR.cfg.marks} mark${XR.cfg.marks>1?'s':''}${XR.cfg.neg?' · −'+(XR.cfg.marks*XNEG[XR.cfg.neg]).toFixed(2).replace(/\.?0+$/,'')+' if wrong':''}</span></div>
+      <div class="xprog"><i style="width:${Math.round(answered/N*100)}%"></i></div></div>
+      <div class="xq">${hesc(q.q)}</div>
+      ${q.o.map((o,k)=>`<button class="xopt" data-x="pick" data-v="${k}" aria-pressed="${q.p===k}"><b>${'ABCD'[k]}</b><span>${hesc(o)}</span></button>`).join('')}
+      <div class="xrow" style="margin-top:14px"><button class="xbtn sm" data-x="clear" ${q.p<0?'disabled':''}>Clear answer</button><button class="xbtn sm" data-x="flag">${q.f?'⚑ Marked for review':'⚐ Mark for review'}</button></div>
+      <div class="xnav"><button class="xbtn" data-x="prev" ${XR.i===0?'disabled':''}>◀ Previous</button>${last?'<button class="xbtn main" data-x="finish">Submit exam</button>':'<button class="xbtn main" data-x="next">Next ▶</button>'}</div>
+      <button class="xbtn" data-x="pal">${XR.pal?'Hide':'Show'} question list (${answered}/${N} answered)</button>
+      ${XR.pal?`<div class="xpal">${XR.qs.map((x,k)=>`<button data-x="goto" data-v="${k}" class="${x.p>=0?'a ':''}${x.f?'f ':''}${k===XR.i?'c':''}">${k+1}</button>`).join('')}</div><p class="xsub">Blue = answered · yellow ring = marked for review</p><button class="xbtn main" data-x="finish">Submit exam</button>`:''}
+      <button class="xbtn" data-x="close" style="margin-top:20px">Leave for now (timer keeps running)</button>`;
+    const el=document.getElementById('xTime');el.textContent=XR.dl?xMin((XR.dl-Date.now())/1000):xMin((Date.now()-XR.t0)/1000);return;
+  }
+  if(XV==='result'){
+    const r=XSel,pct=r.max?Math.round(r.score/r.max*100):0,rows=xRows(r.chap),weak=rows.filter(x=>x.acc<.5),avg=rows.filter(x=>x.acc>=.5&&x.acc<.8);
+    const bad=(r.qs||[]).filter(q=>q.p!==q.a);
+    box.innerHTML=`<div class="xtop"><h2>Result</h2>${close}</div><p class="xsub">${hesc(r.name)} · Class ${r.cls} · ${xDate(r.t)}</p>
+      <div class="xhero"><div class="big">${r.score}<span class="of"> / ${r.max}</span></div><div class="of">${pct}%</div></div>
+      <div class="xstats"><div class="xstat"><b style="color:#22c55e">${r.cor}</b>Correct</div><div class="xstat"><b style="color:#ef4444">${r.wr}</b>Wrong</div><div class="xstat"><b>${r.sk}</b>Skipped</div><div class="xstat"><b>${xMin(r.taken)}</b>Time</div></div>
+      <h4>Chapter-wise performance</h4>${xTable(rows)}
+      <h4>Where to help</h4><p class="xsub" style="font-size:15px;color:var(--ink)">${weak.length?'<b>Weak:</b> '+weak.map(x=>hesc(cname(x.id))).join(', ')+'.':'No weak chapters in this test.'}${avg.length?'<br><b>Needs practice:</b> '+avg.map(x=>hesc(cname(x.id))).join(', ')+'.':''}</p>
+      <button class="xbtn main" data-x="share">Share / copy report</button>
+      ${(weak.length||avg.length)?'<button class="xbtn" data-x="weak">Practise the weak chapters</button>':''}
+      ${bad.length?`<h4>Questions to review (${bad.length})</h4>${bad.map(q=>`<div class="xrev"><div class="q">${hesc(q.q)}</div>${q.p<0?'<span class="bad">Not answered</span>':'<span class="bad">Answered: '+hesc(q.o[q.p])+'</span>'}<br><span class="ok">Correct: ${hesc(q.o[q.a])}</span><br><small style="color:#8aa0ab">${hesc(cname(q.id))}</small></div>`).join('')}`:(r.qs?'<p class="xsub">Every question was answered correctly. 🎉</p>':'<p class="xsub">Question details are kept only for the 40 most recent exams.</p>')}
+      <button class="xbtn" data-x="newexam">New exam</button><button class="xbtn" data-x="records">📊 Student records</button>`;
+    return;
+  }
+  if(XV==='records'){
+    const h=xHist(),by={};h.forEach(r=>{(by[r.name.toLowerCase()]=by[r.name.toLowerCase()]||[]).push(r);});
+    const names=Object.keys(by).sort();
+    const cls=xRows(xAgg(h));
+    box.innerHTML=`<div class="xtop"><h2>📊 Records</h2>${close}</div><p class="xsub">Saved on this phone. ${h.length} exam${h.length===1?'':'s'} · ${names.length} student${names.length===1?'':'s'}.</p>
+      ${h.length?`<h4>Whole class — weakest chapters first</h4>${xTable(cls)}
+      <h4>Students</h4>${names.map(n=>{const l=by[n],avg=Math.round(l.reduce((s,r)=>s+(r.max?r.score/r.max:0),0)/l.length*100);return `<button class="xli" data-x="student" data-v="${hesc(n)}"><span>${hesc(l[0].name)}<small>${l.length} exam${l.length>1?'s':''} · last ${xDate(l[0].t)}</small></span><span class="r">${avg}% avg</span></button>`;}).join('')}
+      <button class="xbtn" data-x="classShare">Share class report</button><button class="xbtn" data-x="delall" style="color:#ef4444">Delete all records</button>`:'<p class="xsub" style="margin-top:20px">No exams taken yet.</p>'}
+      <button class="xbtn main" data-x="newexam">New exam</button>`;return;
+  }
+  if(XV==='student'){
+    const l=xHist().filter(r=>r.name.toLowerCase()===XP),nm=l[0]?l[0].name:XP,rows=xRows(xAgg(l));
+    box.innerHTML=`<div class="xtop"><h2>${hesc(nm)}</h2><button class="xbtn sm" data-x="records">◀ Back</button></div>
+      <h4>Overall chapter strength (all exams)</h4>${xTable(rows)}
+      <h4>Exams</h4>${l.map(r=>`<button class="xli" data-x="attempt" data-v="${r.id}"><span>${xDate(r.t)} · Class ${r.cls}<small>${r.n} questions · ${r.cor} correct</small></span><span class="r">${r.score}/${r.max}</span></button>`).join('')}
+      <button class="xbtn main" data-x="studentShare">Share student report</button><button class="xbtn" data-x="delstu" style="color:#ef4444">Delete this student's records</button>`;return;
+  }
+}
+function xAct(a,v){
+  if(a==='close'){$('#examOv').hidden=true;return;}
+  if(a==='cls'){XC.cls=+v;xFixChap();return xRender();}
+  if(a==='chap'){XC.chap=XC.chap.includes(v)?XC.chap.filter(x=>x!==v):XC.chap.concat(v);return xRender();}
+  if(a==='chapAll'){XC.chap=xChaps(XC.cls).map(c=>c.id);return xRender();}
+  if(a==='chapNone'){XC.chap=[];return xRender();}
+  if(['n','lvl','marks','neg','mins'].includes(a)){XC[a]=+v;return xRender();}
+  if(a==='start'){
+    if(!XC.chap.length){toast('Select at least one chapter');return;}
+    const cfg={cls:XC.cls,chap:XC.chap.slice(),n:XC.n,lvl:XC.lvl,marks:XC.marks,neg:XC.neg,mins:XC.mins};
+    const qs=xBuild(cfg);if(qs.length<Math.min(5,XC.n)){toast('Could not make enough questions for these chapters');return;}
+    lsSet(EC,{...cfg,name:XC.name.trim()});try{goFS();}catch(e){}
+    XR={name:XC.name.trim()||'Student',cfg,qs,i:0,t0:Date.now(),dl:cfg.mins?Date.now()+cfg.mins*60000:0,pal:false};
+    lsSet(EP,XR);XV='run';xRender();xStartTimer();return;
+  }
+  if(a==='resume'){XV='run';xRender();xStartTimer();return;}
+  if(a==='discard'){XR=null;lsSet(EP,null);XV='setup';return xRender();}
+  if(XV==='run'&&XR){
+    const q=XR.qs[XR.i],save=()=>lsSet(EP,XR);
+    if(a==='pick'){q.p=q.p===+v?-1:+v;save();return xRender();}
+    if(a==='clear'){q.p=-1;save();return xRender();}
+    if(a==='flag'){q.f=q.f?0:1;save();return xRender();}
+    if(a==='next'){XR.i=Math.min(XR.qs.length-1,XR.i+1);save();return xRender();}
+    if(a==='prev'){XR.i=Math.max(0,XR.i-1);save();return xRender();}
+    if(a==='pal'){XR.pal=!XR.pal;return xRender();}
+    if(a==='goto'){XR.i=+v;XR.pal=false;save();return xRender();}
+    if(a==='finish'){const un=XR.qs.filter(x=>x.p<0).length;if(!confirm(un?`${un} question${un>1?'s are':' is'} not answered. Submit anyway?`:'Submit the exam now?'))return;return xFinish(false);}
+  }
+  if(a==='share')return xShare(xReport(XSel));
+  if(a==='weak'){const rows=xRows(XSel.chap).filter(x=>x.acc<.8);XC=Object.assign(xDefault(),{name:XSel.name,cls:XSel.cls,chap:rows.map(x=>x.id),n:Math.min(30,Math.max(10,rows.length*5)),lvl:XSel.lvl});xFixChap();XV='setup';return xRender();}
+  if(a==='newexam'){XC=xDefault();xFixChap();XV='setup';return xRender();}
+  if(a==='records'){XV='records';return xRender();}
+  if(a==='student'){XP=v;XV='student';return xRender();}
+  if(a==='attempt'){XSel=xHist().find(r=>String(r.id)===v);if(XSel){XV='result';xRender();}return;}
+  if(a==='studentShare'){const l=xHist().filter(r=>r.name.toLowerCase()===XP);const rows=xRows(xAgg(l));return xShare(`Triods Math — ${l[0].name}\n${l.length} exam(s)\n\nOverall chapters:\n`+rows.map(x=>`• ${cname(x.id)}: ${x.c}/${x.q} (${Math.round(x.acc*100)}%) — ${xSt(x.acc)[0]}`).join('\n'));}
+  if(a==='classShare'){const h=xHist(),rows=xRows(xAgg(h));return xShare(`Triods Math — class report (${h.length} exams)\n\nWeakest chapters first:\n`+rows.map(x=>`• ${cname(x.id)}: ${Math.round(x.acc*100)}% (${x.c}/${x.q})`).join('\n'));}
+  if(a==='delstu'){if(confirm('Delete all records of this student?')){lsSet(EK,xHist().filter(r=>r.name.toLowerCase()!==XP));XV='records';xRender();}return;}
+  if(a==='delall'){if(confirm('Delete ALL exam records on this phone?')){lsSet(EK,[]);xRender();}return;}
+}
+$('#examBox').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&!b.disabled)xAct(b.dataset.x,b.dataset.v);});
+$('#examBtn').addEventListener('click',()=>{xOpen();if(XV==='resume'&&XR&&0)xStartTimer();});
 const calcHTML=(c,w)=>`<div class="calc">✓ ${c} correct − ✗ ${w} wrong = <b>${c-w}</b> points</div>`;
 function endGame(){
   clearAll();G.phase='end';
