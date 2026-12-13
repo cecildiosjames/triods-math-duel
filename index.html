@@ -20,6 +20,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Triods Math Duel</title>
 <style>
 :root{
@@ -288,11 +289,11 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
 </head>
 <body>
 <div id="splash" aria-label="Loading">
-  <h1 class="sTitle">Math <b>Duel</b></h1>
-  <p class="sSub">2-player maths quiz</p>
+  <h1 class="sTitle">Triods <b>Games</b></h1>
+  <p class="sSub">Play · Learn · Grow</p>
   <div class="sBrand"><small>Powered by</small><img id="sLogo" alt="Triods Tuition logo"><span>Triods Tuition</span></div>
   <div class="sBar"><i></i></div>
-  <p class="sNote">Made for kids to learn maths in a fun way, to speed up calculations and sharpen mental maths.</p>
+  <p class="sNote">Triods Games: fun games that help kids learn maths and words, speed up calculations and sharpen the mind.</p>
 </div>
 <script>document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('splash'),l=document.querySelector('.brand .logo');if(l)document.getElementById('sLogo').src=l.src;
 var done=false;function hide(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){s.remove();},600);}
@@ -305,7 +306,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <h1>Triods Games</h1>
     <p class="sub">Choose what you want to play.</p>
     <div id="hubList"></div>
-    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 19</small></p>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 20</small></p>
   </div></div>
 </main>
 
@@ -390,7 +391,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 19</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 20</small>
   </div>
 </main>
 
@@ -1564,7 +1565,7 @@ function jRenderQ(box){
       <div class="jsent" id="jSlots">${q.p.map((k,ix)=>`<button class="jtile w" data-j="unslot" data-v="${ix}">${hesc(q.w[k])}</button>`).join('')}</div>
       <div class="jtiles">${q.s.map(k=>`<button class="jtile w ${q.p.includes(k)?'used':''}" data-j="tile" data-v="${k}">${hesc(q.w[k])}</button>`).join('')}</div>`;
   }
-  box.innerHTML+=`<div class="xrow" style="margin-top:8px;justify-content:center"><button class="xbtn sm" data-j="clear">Clear</button><button class="xbtn sm" data-j="hint" ${q.t==='s'||q.h>=2?'disabled':''}>💡 Hint (−3)</button><button class="xbtn sm" data-j="skip">Skip</button></div>
+  box.innerHTML+=`<div class="xrow" style="margin-top:8px;justify-content:center"><button class="xbtn sm" data-j="undo" ${q.p.length?'':'disabled'}>⌫ Undo last</button><button class="xbtn sm" data-j="clear" ${q.p.length?'':'disabled'}>Clear all</button><button class="xbtn sm" data-j="hint" ${q.t==='s'||q.h>=2?'disabled':''}>💡 Hint (−3)</button><button class="xbtn sm" data-j="skip">Skip</button></div>
     <button class="xbtn" data-j="exit" style="margin-top:22px">Quit game</button>`;
   jTimeShow();
 }
@@ -1638,6 +1639,7 @@ function jAct(a,v){
   if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;jRender();}return;}
   if(a==='tile'){const k=+v;if(q.p.includes(k))return;q.p.push(k);jRender();if(q.p.length===(q.t==='w'?q.a.length:q.w.length))jCheck();return;}
   if(a==='unslot'){q.p.splice(+v,1);return jRender();}
+  if(a==='undo'){q.p.pop();return jRender();}
   if(a==='clear'){q.p=[];return jRender();}
   if(a==='hint'){if(q.t==='w'&&q.h<2){q.h++;toast('Hint used (−3 points)');jRender();}return;}
   if(a==='skip'){return jEnd(false,false);}
