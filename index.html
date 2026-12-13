@@ -269,6 +269,38 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
 .soon{margin-top:18px;text-align:center;color:#8aa0ab;font-size:13px}
 .homeBtn{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;min-height:38px;padding:0 14px;font:inherit;font-weight:700;margin:0 0 8px;cursor:pointer}
 #jumOv{align-items:stretch;justify-content:stretch;padding:0;background:var(--bg);z-index:30}
+#unitOv,#intOv{align-items:stretch;justify-content:stretch;padding:0;background:var(--bg);z-index:30}
+.ubd{position:relative;margin:10px 0 6px;padding:52px 4px 8px;border-radius:16px;background:linear-gradient(#0b3a4a,#0a2530);border:1.5px solid var(--line);overflow:hidden}
+.upads{display:flex;position:relative}
+.upad{flex:1;text-align:center;font-weight:800;font-size:13px;padding:8px 0 6px;margin:0 2px;border-radius:50% 50% 45% 45%;background:#2e7d4f;color:#eaffef;border-bottom:4px solid #1d5a37;transition:transform .12s,background .12s}
+.upad.on{transform:scale(1.18);background:#ffd60a;color:#000}
+.upad.t{box-shadow:0 0 0 2px #fff}
+.uch{position:absolute;top:14px;font-size:30px;line-height:1;transform:translateX(-50%);will-change:left;pointer-events:none}
+.uch span{display:block}
+.uch.hop span{animation:uhop var(--hd,300ms) ease-out}
+@keyframes uhop{0%{transform:translateY(0)}50%{transform:translateY(-22px) scale(1.1)}100%{transform:translateY(0)}}
+.uwave{height:10px;margin:2px -4px -8px;background:repeating-linear-gradient(90deg,#1f6f8b 0 18px,#2a86a6 18px 36px);opacity:.8}
+.uask{margin:14px 0 4px;font-weight:800;font-size:22px;text-align:center;line-height:1.35}
+.uask em{font-style:normal;color:var(--accent)}
+.ufb{margin-top:12px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;line-height:1.5}
+.ufb.ok{border-color:#22c55e}.ufb.no{border-color:#ef4444}
+.ufb .chain{font-weight:700;color:var(--accent)}
+.xbox .xopt.right{border-color:#22c55e;background:rgba(34,197,94,.18)}
+.xbox .xopt.wrong{border-color:#ef4444;background:rgba(239,68,68,.18)}
+.xbox .xopt .t{font-size:22px}
+.ubadge{display:inline-block;padding:2px 10px;border-radius:12px;background:#ff7a1a;color:#fff;font-weight:800;font-size:13px}
+.uburst{position:fixed;left:0;right:0;top:40%;pointer-events:none;z-index:99;height:0}
+.uburst i{position:absolute;font-style:normal;font-size:26px;animation:ubst 1s ease-out forwards}
+@keyframes ubst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(240deg);opacity:0}}
+.nline{display:flex;margin:12px 0 4px;position:relative;padding-top:26px}
+.nline div{flex:1;text-align:center;font-size:9px;color:#8aa0ab;border-left:1px solid var(--line);height:20px;padding-top:12px;box-sizing:border-box}
+.nline div.z{border-left:2px solid var(--accent);color:var(--accent);font-weight:800}
+.nline div.m5{color:var(--ink)}
+.nline .rk{position:absolute;top:0;font-size:22px;transform:translateX(-50%);transition:left .16s linear}
+.hearts{letter-spacing:2px}
+.ruleb{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;line-height:1.55}
+.ruleb summary{font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.uch.hop span{animation:none}}
 .jslots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 10px;min-height:56px}
 .jslot{min-width:42px;height:52px;padding:0 6px;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .jslot.f{border-color:var(--accent)}
@@ -306,7 +338,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <h1>Triods Games</h1>
     <p class="sub">Choose what you want to play.</p>
     <div id="hubList"></div>
-    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 20</small></p>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 21</small></p>
   </div></div>
 </main>
 
@@ -391,7 +423,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 20</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 21</small>
   </div>
 </main>
 
@@ -444,6 +476,8 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
   <div class="dialog" id="tourBox"></div>
 </div>
 <div class="overlay" id="jumOv" hidden><div id="jumBox" class="xbox"></div></div>
+<div class="overlay" id="unitOv" hidden><div id="unitBox" class="xbox"></div></div>
+<div class="overlay" id="intOv" hidden><div id="intBox" class="xbox"></div></div>
 <div class="overlay" id="examOv" hidden><div id="examBox" class="xbox"></div></div>
 <div class="overlay" id="hofOv" hidden style="z-index:30">
   <div class="dialog">
@@ -1647,11 +1681,299 @@ function jAct(a,v){
 function jOpen(){JC=jDefault();JV='setup';JR=null;$('#jumOv').hidden=false;jRender();}
 $('#jumBox').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)jAct(b.dataset.j,b.dataset.v);});
 
+/* ---------- Unit Jumper: measurement conversion ---------- */
+const UL={len:['km','hm','dam','m','dm','cm','mm'],mass:['kg','hg','dag','g','dg','cg','mg'],cap:['kl','hl','dal','l','dl','cl','ml']};
+const UFN={len:'Length',mass:'Mass',cap:'Capacity'};
+const UCH=['🐸','🐰','🦘','🐵'];
+const ULV=[{n:'Easy',lo:1,hi:2,up:false},{n:'Medium',lo:2,hi:4,up:false},{n:'Hard',lo:3,hi:6,up:false},{n:'Expert',lo:1,hi:6,up:true}];
+const UK='mathduel.unit.cfg',UB='mathduel.unit.best';
+let UC=null,UR=null,UV='setup',uTok=0,uTm=[];
+const uDef=()=>Object.assign({fam:'len',lvl:1,n:10,typ:'mix',ch:0,turbo:true},lsGet(UK,{}));
+const uFmt=x=>{let s=Number(x.toFixed(8)).toString();if(/e/i.test(s))s=x.toFixed(8).replace(/0+$/,'').replace(/\.$/,'');return s;};
+const uMul=(d,n)=>(d>0?'×':'÷')+'1'+'0'.repeat(n);
+function uQ(cfg){
+  const L=ULV[cfg.lvl],fam=cfg.fam==='mix'?['len','mass','cap'][Math.floor(Math.random()*3)]:cfg.fam;
+  const n=L.lo+Math.floor(Math.random()*(L.hi-L.lo+1));
+  const down=L.up?Math.random()<.5:true;
+  const a0=Math.floor(Math.random()*(7-n)),b0=a0+n;
+  const from=down?a0:b0,to=down?b0:a0,d=down?1:-1;
+  const typ=cfg.typ==='mix'?(Math.random()<.5?'jump':'val'):cfg.typ;
+  const q={fam,from,to,n,d,typ,u:UL[fam]};
+  if(typ==='jump'){
+    const cand=[[d,n-1],[d,n+1],[-d,n],[-d,n-1],[-d,n+1],[d,n+2]].filter(x=>x[1]>=1&&x[1]<=7&&!(x[0]===d&&x[1]===n));
+    const seen=new Set([uMul(d,n)]),wr=[];
+    shuffle(cand.slice(0,3)).concat(cand.slice(3)).forEach(x=>{const l=uMul(x[0],x[1]);if(wr.length<3&&!seen.has(l)){seen.add(l);wr.push(l);}});
+    q.ans=uMul(d,n);q.opts=shuffle([q.ans].concat(wr));
+  }else{
+    const v=L.up?(down?[1,2,3,4,5,6,7,8,9,12,25,1.5,2.5,0.5][Math.floor(Math.random()*14)]:Math.floor(Math.random()*90+1)):Math.floor(Math.random()*9+1);
+    const res=d>0?v*Math.pow(10,n):v/Math.pow(10,n);
+    q.v=v;q.res=res;q.ans=uFmt(res);
+    const c=[res*10,res/10,d>0?v/Math.pow(10,n):v*Math.pow(10,n),d>0?v*Math.pow(10,n-1):v/Math.pow(10,n-1),d>0?v*Math.pow(10,n+1):v/Math.pow(10,n+1)].map(uFmt);
+    const seen=new Set([q.ans]),wr=[];c.forEach(x=>{if(wr.length<3&&!seen.has(x)&&Number(x)>0){seen.add(x);wr.push(x);}});
+    let k=2;while(wr.length<3){const x=uFmt(res*Math.pow(10,k++));if(!seen.has(x)){seen.add(x);wr.push(x);}}
+    q.opts=shuffle([q.ans].concat(wr));
+  }
+  return q;
+}
+function uExp(q){
+  const U=q.u,path=[];const st=q.d;for(let i=q.from;i!==q.to+st;i+=st)path.push(U[i].toUpperCase());
+  const chain=path.join(' → ');
+  const per=(q.d>0?'×10':'÷10');
+  const ln=Array(q.n).fill(per).join(' ')+' = '+uMul(q.d,q.n);
+  let t=`<div class="chain">${chain}</div>${q.n} jump${q.n>1?'s':''}: ${ln}`;
+  if(q.typ==='val')t+=`<br>${uFmt(q.v)} ${U[q.from]} = ${uFmt(q.v)} ${uMul(q.d,q.n).replace('×','× ').replace('÷','÷ ')} ${U[q.to]} = <b>${q.ans} ${U[q.to]}</b>`;
+  t+=`<br><small>Going ${q.d>0?'to a smaller unit (more pieces) → multiply':'to a bigger unit (fewer pieces) → divide'}.</small>`;
+  return t;
+}
+function uClear(){uTok++;uTm.forEach(clearTimeout);uTm=[];}
+function uRender(){
+  const box=$('#unitBox');
+  if(UV==='setup'){
+    const best=lsGet(UB,{}),bs=best.s!=null?`<p class="xsub">🏆 Best: ${best.s} points</p>`:'';
+    const chip=(k,v,l)=>`<button class="xchip" data-u="${k}" data-v="${v}" aria-pressed="${String(UC[k])===String(v)}">${l}</button>`;
+    box.innerHTML=`<div class="xtop"><button class="xbtn sm" data-u="close">◀ Home</button></div>
+    <h2>🐸 Unit Jumper</h2><p class="xsub">Watch the hopper leap from one unit to another. Count the jumps – each jump is ×10 or ÷10!</p>${bs}
+    <h4>Measure</h4><div class="xrow">${chip('fam','len','📏 Length')}${chip('fam','mass','⚖️ Mass')}${chip('fam','cap','🧪 Capacity')}${chip('fam','mix','🎲 Mixed')}</div>
+    <h4>Level</h4><div class="xrow">${ULV.map((l,i)=>chip('lvl',i,l.n)).join('')}</div>
+    <p class="xsub" style="margin-top:6px">${['1–2 jumps, going down','2–4 jumps, going down','3–6 jumps, going down','1–6 jumps, up and down, decimals'][UC.lvl]}</p>
+    <h4>Questions</h4><div class="xrow">${chip('n',10,'10')}${chip('n',15,'15')}${chip('n',20,'20')}</div>
+    <h4>Question type</h4><div class="xrow">${chip('typ','jump','Jump ×/÷')}${chip('typ','val','Convert value')}${chip('typ','mix','Mixed')}</div>
+    <h4>Hopper</h4><div class="xrow">${UCH.map((c,i)=>chip('ch',i,c)).join('')}</div>
+    <div class="xrow" style="margin-top:12px"><button class="xchip" data-u="turbo" aria-pressed="${UC.turbo}">⚡ Turbo – hops get faster with your streak</button></div>
+    <details class="ruleb"><summary>📘 The unit ladder</summary>Length: km → hm → dam → m → dm → cm → mm<br>Mass: kg → hg → dag → g → dg → cg → mg<br>Capacity: kl → hl → dal → l → dl → cl → ml<br>Each step to the <b>right</b> is <b>×10</b>. Each step to the <b>left</b> is <b>÷10</b>.</details>
+    <button class="xbtn main" data-u="start">▶ Start jumping</button>`;
+    return;
+  }
+  if(UV==='result'){uResult(box);return;}
+  const q=UR.qs[UR.i],N=UR.qs.length,U=q.u;
+  const pads=U.map((u,i)=>`<div class="upad ${i===q.to?'t':''}" id="up${i}">${u.toUpperCase()}</div>`).join('');
+  box.innerHTML=`<div class="xrun"><div class="xmeta"><span>Jump ${UR.i+1} of ${N}</span><span>${UR.streak>=2?`<span class="ubadge">🔥 ${UR.streak} streak</span> `:''}⭐ ${UR.score}</span></div><div class="xprog"><i style="width:${UR.i/N*100}%"></i></div></div>
+  <div class="uask">${q.typ==='jump'?`Jump from <em>${U[q.from].toUpperCase()}</em> to <em>${U[q.to].toUpperCase()}</em><br><small style="font-weight:600;color:#8aa0ab">Multiply or divide by?</small>`:`<em>${uFmt(q.v)} ${U[q.from]}</em> = ? <em>${U[q.to]}</em>`}</div>
+  <div class="ubd"><div class="uch" id="uch"><span>${UCH[UC.ch]}</span></div><div class="upads">${pads}</div><div class="uwave"></div></div>
+  <div class="xrow" style="justify-content:center"><button class="xbtn sm" data-u="replay">🔁 Watch again</button></div>
+  <div id="uopts">${q.opts.map((o,i)=>`<button class="xopt" data-u="ans" data-v="${i}" disabled><b>${'ABCD'[i]}</b><span class="t">${typeof o==='string'?o:o}${q.typ==='val'?' '+U[q.to]:''}</span></button>`).join('')}</div><div id="ufb"></div>
+  <button class="xbtn" data-u="exit" style="margin-top:22px">Quit game</button>`;
+  uHop();
+}
+function uPos(i){return (i+.5)/7*100;}
+function uHop(){
+  uClear();const tok=uTok,q=UR.qs[UR.i],ch=$('#uch');if(!ch)return;
+  const base=UC.turbo?Math.max(300,720*Math.pow(.88,Math.min(UR.streak,8))):720;
+  ch.style.transition='none';ch.style.left=uPos(q.from)+'%';
+  document.querySelectorAll('.upad').forEach(p=>p.classList.remove('on'));
+  const on=$('#up'+q.from);if(on)on.classList.add('on');
+  let t=380,k=0;
+  for(let i=q.from;i!==q.to;){
+    i+=q.d;const idx=i,dur=Math.max(110,base*Math.pow(.72,k));k++;
+    uTm.push(setTimeout(()=>{if(tok!==uTok)return;
+      const c=$('#uch');if(!c)return;
+      c.style.setProperty('--hd',dur+'ms');c.style.transition='left '+dur+'ms linear';c.style.left=uPos(idx)+'%';
+      c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');
+      document.querySelectorAll('.upad').forEach(p=>p.classList.remove('on'));
+      uTm.push(setTimeout(()=>{if(tok!==uTok)return;const p=$('#up'+idx);if(p)p.classList.add('on');beep(300+idx*60+k*40,.06,'triangle',.08);},dur*0.7));
+    },t));
+    t+=dur+30;
+  }
+  uTm.push(setTimeout(()=>{if(tok!==uTok)return;document.querySelectorAll('#uopts .xopt').forEach(b=>b.disabled=false);},t+60));
+  UR.hopEnd=t+60;
+}
+function uBurst(emo){
+  const d=document.createElement('div');d.className='uburst';
+  for(let i=0;i<14;i++){const s=document.createElement('i');s.textContent=emo[i%emo.length];s.style.left=(20+Math.random()*60)+'vw';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--dy',(-60-Math.random()*140)+'px');d.appendChild(s);}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1100);
+}
+function uAns(i){
+  const q=UR.qs[UR.i];if(q.done)return;q.done=true;uClear();
+  const ok=q.opts[i]===q.ans;q.ok=ok;
+  if(ok){UR.streak++;UR.best=Math.max(UR.best,UR.streak);const pts=10+Math.min(10,2*(UR.streak-1));q.pts=pts;UR.score+=pts;sGood();if(UR.streak>=3)uBurst(['🔥','⭐','✨','🎉']);}
+  else{UR.streak=0;q.pts=0;sBad();}
+  document.querySelectorAll('#uopts .xopt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+  const ch=$('#uch');if(ch){ch.style.transition='left .2s';ch.style.left=uPos(q.to)+'%';const p=$('#up'+q.to);document.querySelectorAll('.upad').forEach(x=>x.classList.remove('on'));if(p)p.classList.add('on');}
+  const last=UR.i===UR.qs.length-1;
+  $('#ufb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'}</b>${ok&&UR.streak>=3?' <span class="ubadge">🔥 '+UR.streak+' in a row</span>':''}<br>${uExp(q)}</div><button class="xbtn main" data-u="next">${last?'See my result':'Next jump ▶'}</button>`;
+  $('#ufb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function uResult(box){
+  const qs=UR.qs.filter(q=>q.done),c=qs.filter(q=>q.ok).length,N=qs.length||1,acc=Math.round(c/N*100);
+  const grp=(f)=>{const a=qs.filter(f);return a.length?`${a.filter(q=>q.ok).length}/${a.length}`:'–';};
+  const prev=lsGet(UB,{});let nb='';if(prev.s==null||UR.score>prev.s){lsSet(UB,{s:UR.score});if(prev.s!=null)nb='<p class="xsub" style="text-align:center;color:#ffd60a;font-weight:800">🏆 New best score!</p>';}
+  const miss=qs.filter(q=>!q.ok);
+  const rate=acc>=90?'Super Jumper! 🏅':acc>=70?'Great hopping! 👏':acc>=50?'Getting there! 💪':'Keep practising! 🌱';
+  box.innerHTML=`<h2 style="text-align:center">${rate}</h2><div class="xhero"><div class="big">${UR.score}</div><div class="of">points</div></div>${nb}
+  <div class="xstats"><div class="xstat"><b>${c}/${N}</b>correct</div><div class="xstat"><b>${acc}%</b>accuracy</div><div class="xstat"><b>🔥 ${UR.best}</b>best streak</div></div>
+  <h4>Where you are strong</h4>
+  <div class="xch"><div class="l1"><span>Multiplying (×) – going to smaller units</span><span>${grp(q=>q.d>0)}</span></div></div>
+  <div class="xch"><div class="l1"><span>Dividing (÷) – going to bigger units</span><span>${grp(q=>q.d<0)}</span></div></div>
+  <div class="xch"><div class="l1"><span>Jump questions</span><span>${grp(q=>q.typ==='jump')}</span></div></div>
+  <div class="xch"><div class="l1"><span>Convert-the-value questions</span><span>${grp(q=>q.typ==='val')}</span></div></div>
+  ${miss.length?'<h4>Revise these</h4>'+miss.map(q=>`<div class="xrev"><div class="q">${q.typ==='jump'?`${q.u[q.from].toUpperCase()} → ${q.u[q.to].toUpperCase()}`:`${uFmt(q.v)} ${q.u[q.from]} = ? ${q.u[q.to]}`}</div>${uExp(q)}</div>`).join(''):'<p class="xsub" style="text-align:center">Perfect – nothing to revise! 🎉</p>'}
+  <button class="xbtn main" data-u="again">Play again</button><button class="xbtn" data-u="setup">Change settings</button><button class="xbtn" data-u="close">◀ Home</button>`;
+  if(acc>=70)uBurst(['🎉','⭐','🐸','✨']);
+}
+function uAct(a,v){
+  if(a==='close'){uClear();$('#unitOv').hidden=true;UR=null;return;}
+  if(a==='setup'){UV='setup';uRender();return;}
+  if(['fam','lvl','n','typ','ch'].includes(a)){UC[a]=(a==='fam'||a==='typ')?v:Number(v);lsSet(UK,UC);uRender();return;}
+  if(a==='turbo'){UC.turbo=!UC.turbo;lsSet(UK,UC);uRender();return;}
+  if(a==='start'||a==='again'){UR={qs:Array.from({length:UC.n},()=>uQ(UC)),i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
+  if(a==='replay'){if(UR&&!UR.qs[UR.i].done)uHop();return;}
+  if(a==='ans'){uAns(Number(v));return;}
+  if(a==='next'){if(UR.i>=UR.qs.length-1){UV='result';uClear();}else UR.i++;uRender();$('#unitBox').scrollTop=0;return;}
+  if(a==='exit'){if(UR&&UR.qs.some(q=>q.done)){UV='result';uClear();uRender();}else{UV='setup';uClear();uRender();}return;}
+}
+function uOpen(){UC=uDef();UV='setup';UR=null;$('#unitOv').hidden=false;uRender();$('#unitBox').scrollTop=0;}
+$('#unitBox').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)uAct(b.dataset.u,b.dataset.v);});
+
+/* ---------- Integer Quest: negative numbers ---------- */
+const IK='mathduel.int.cfg',IB='mathduel.int.best';
+const ITP={add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Division',mix:'Mixed (BODMAS)'};
+let IC=null,IR=null,IV='setup',iTm=null;
+const iDef=()=>Object.assign({tp:['add','sub'],sz:10,mode:'ch',n:10},lsGet(IK,{}));
+const sg=n=>n<0?'−'+(-n):''+n,wp=n=>n<0?'('+sg(n)+')':''+n;
+const rn=(m)=>{let x=0;while(!x)x=Math.floor(Math.random()*(2*m+1))-m;return x;};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rn2=(m)=>{let x=0;while(Math.abs(x)<2)x=Math.floor(Math.random()*(2*m+1))-m;return x;};
+function iQ(tp,m){
+  let q;
+  for(let t=0;t<50;t++){
+    const c=Math.min(m,12);
+    if(tp==='add'){const a=rn(m),b=rn(m);q={t:`${sg(a)} + ${wp(b)}`,ans:a+b,a,b};}
+    else if(tp==='sub'){const a=rn(m),b=rn(m);q={t:`${sg(a)} − ${wp(b)}`,ans:a-b,a,b};}
+    else if(tp==='mul'){const a=rn2(c),b=rn2(c);q={t:`${wp(a)} × ${wp(b)}`,ans:a*b,a,b};}
+    else if(tp==='div'){const b=rn2(c),k=rn2(c);q={t:`${sg(b*k)} ÷ ${wp(b)}`,ans:k,a:b*k,b};}
+    else{
+      const a=rn(9),b=rn(9),c2=rn(9),op=Math.random()<.5?'+':'−',first=Math.random()<.5;
+      if(first){const bc=b*c2;q={t:`${sg(a)} ${op} ${wp(b)} × ${wp(c2)}`,ans:op==='+'?a+bc:a-bc,ltr:op==='+'?(a+b)*c2:(a-b)*c2,a,b,c:c2,op,form:1};}
+      else{const ab=a*b;q={t:`${wp(a)} × ${wp(b)} ${op} ${wp(c2)}`,ans:op==='+'?ab+c2:ab-c2,ltr:op==='+'?a*(b+c2):a*(b-c2),a,b,c:c2,op,form:2};}
+    }
+    q.tp=tp;
+    const neg=[q.a,q.b,q.c].some(v=>v<0);
+    if(neg&&(tp!=='mix'||q.ltr!==q.ans))break;
+  }
+  const seen=new Set([q.ans]),wr=[];
+  const add=x=>{if(wr.length<3&&!seen.has(x)){seen.add(x);wr.push(x);}};
+  if(q.ltr!=null)add(q.ltr);
+  if(q.ans!==0)add(-q.ans);
+  if(tp==='add'||tp==='sub')add(tp==='add'?Math.abs(q.a)+Math.abs(q.b):-(Math.abs(q.a)+Math.abs(q.b)));
+  shuffle([1,-1,2,-2,10,-10]).forEach(d=>add(q.ans+d));
+  q.opts=shuffle([q.ans].concat(wr));
+  q.exp=iExp(q);
+  return q;
+}
+function iExp(q){
+  const {a,b,ans}=q;
+  if(q.tp==='add'){
+    if((a<0)===(b<0))return `Same signs: add the numbers (${Math.abs(a)} + ${Math.abs(b)} = ${Math.abs(a)+Math.abs(b)}) and keep the sign (${a<0?'−':'+'}). Answer: <b>${sg(ans)}</b>.`;
+    const big=Math.abs(a)>Math.abs(b)?a:b;
+    return `Different signs: subtract the smaller from the larger (${Math.max(Math.abs(a),Math.abs(b))} − ${Math.min(Math.abs(a),Math.abs(b))} = ${Math.abs(ans)}) and keep the sign of the bigger number (${big<0?'−':'+'}). Answer: <b>${sg(ans)}</b>.`;
+  }
+  if(q.tp==='sub'){
+    if(b<0)return `Minus a negative becomes plus: ${sg(a)} − ${wp(b)} = ${sg(a)} + ${-b} = <b>${sg(ans)}</b>.`;
+    return `Subtracting ${b} is the same as adding ${sg(-b)}: ${sg(a)} + ${wp(-b)} = <b>${sg(ans)}</b>.`;
+  }
+  if(q.tp==='mul'||q.tp==='div'){
+    const pos=ans>0;const x=q.tp==='mul'?[a,b]:[a,b];
+    return `${(x[0]<0)===(x[1]<0)?'Same signs':'Different signs'} → the answer is ${pos?'positive':'negative'}. ${Math.abs(a)} ${q.tp==='mul'?'×':'÷'} ${Math.abs(b)} = ${Math.abs(ans)}. Answer: <b>${sg(ans)}</b>.`;
+  }
+  if(q.form===1){const bc=q.b*q.c;return `Multiply first: ${wp(q.b)} × ${wp(q.c)} = ${sg(bc)}. Then ${sg(a)} ${q.op} ${wp(bc)} = <b>${sg(ans)}</b>.<br><small>Doing it left to right would wrongly give ${sg(q.ltr)}.</small>`;}
+  const ab=a*b;return `Multiply first: ${wp(a)} × ${wp(b)} = ${sg(ab)}. Then ${sg(ab)} ${q.op} ${wp(q.c)} = <b>${sg(ans)}</b>.<br><small>Doing it left to right would wrongly give ${sg(q.ltr)}.</small>`;
+}
+function iLine(q){
+  if(!(q.tp==='add'||q.tp==='sub'))return '';
+  if(Math.abs(q.a)>20||Math.abs(q.ans)>20)return '';
+  let h='';for(let v=-20;v<=20;v++)h+=`<div class="${v===0?'z':''} ${v%5===0?'m5':''}">${v%5===0?sg(v):''}</div>`;
+  return `<div class="nline" id="nline">${h}<span class="rk" id="rk" style="left:${(q.a+20.5)/41*100}%">🚀</span></div>`;
+}
+function iFly(q){
+  const rk=$('#rk');if(!rk)return;
+  const step=q.ans>q.a?1:-1;let p=q.a;
+  clearInterval(iTm);iTm=setInterval(()=>{
+    if(p===q.ans||!$('#rk')){clearInterval(iTm);return;}
+    p+=step;rk.style.left=((p+20.5)/41*100)+'%';
+  },170);
+}
+function iRender(){
+  const box=$('#intBox');clearInterval(iTm);
+  if(IV==='setup'){
+    const best=lsGet(IB,{}),bs=best.s!=null?`<p class="xsub">🏆 Best: ${best.s} points</p>`:'';
+    const chip=(k,v,l,on)=>`<button class="xchip" data-i="${k}" data-v="${v}" aria-pressed="${on!==undefined?on:String(IC[k])===String(v)}">${l}</button>`;
+    box.innerHTML=`<div class="xtop"><button class="xbtn sm" data-i="close">◀ Home</button></div>
+    <h2>➕➖ Integer Quest</h2><p class="xsub">Master positive and negative numbers. Beat the questions and keep your hearts!</p>${bs}
+    <h4>Topics (pick one or more)</h4><div class="xrow">${Object.keys(ITP).map(k=>chip('tp',k,ITP[k],IC.tp.includes(k))).join('')}</div>
+    <h4>Number size</h4><div class="xrow">${chip('sz',10,'Small (up to 10)')}${chip('sz',20,'Medium (up to 20)')}${chip('sz',50,'Large (up to 50)')}</div>
+    <h4>Mode</h4><div class="xrow">${chip('mode','ch','❤️ Challenge (3 hearts)')}${chip('mode','pr','🌱 Practice')}</div>
+    <h4>Questions</h4><div class="xrow">${chip('n',10,'10')}${chip('n',15,'15')}${chip('n',20,'20')}</div>
+    <details class="ruleb" open><summary>📘 Sign rules cheat-sheet</summary>
+    <b>Add:</b> same signs → add &amp; keep the sign. Different signs → subtract the smaller from the larger, keep the sign of the bigger one.<br>
+    <b>Subtract:</b> minus a negative = plus. (5 − (−3) = 5 + 3)<br>
+    <b>× and ÷:</b> same signs → positive, different signs → negative.<br>
+    <b>Mixed:</b> do × and ÷ before + and −.</details>
+    <button class="xbtn main" data-i="start" ${IC.tp.length?'':'disabled'}>▶ Start quest</button>`;
+    return;
+  }
+  if(IV==='result'){iResult(box);return;}
+  const q=IR.qs[IR.i],N=IR.qs.length;
+  box.innerHTML=`<div class="xrun"><div class="xmeta"><span>Question ${IR.i+1} of ${N}</span><span>${IC.mode==='ch'?`<span class="hearts">${'❤️'.repeat(IR.hp)}${'🖤'.repeat(3-IR.hp)}</span> `:''}${IR.streak>=2?`<span class="ubadge">🔥 ${IR.streak}</span> `:''}⭐ ${IR.score}</span></div><div class="xprog"><i style="width:${IR.i/N*100}%"></i></div></div>
+  <p class="xsub" style="margin-top:10px;text-align:center">${ITP[q.tp]}</p>
+  <div class="xq" style="text-align:center;font-size:34px">${q.t} = ?</div>
+  <div id="iopts">${q.opts.map((o,i)=>`<button class="xopt" data-i="ans" data-v="${i}"><b>${'ABCD'[i]}</b><span class="t">${sg(o)}</span></button>`).join('')}</div><div id="ifb"></div>
+  <button class="xbtn" data-i="exit" style="margin-top:22px">Quit game</button>`;
+}
+function iAns(i){
+  const q=IR.qs[IR.i];if(q.done)return;q.done=true;
+  const ok=q.opts[i]===q.ans;q.ok=ok;
+  if(ok){IR.streak++;IR.best=Math.max(IR.best,IR.streak);q.pts=10+Math.min(10,2*(IR.streak-1));IR.score+=q.pts;sGood();if(IR.streak>=3)uBurst(['🔥','⭐','✨','🎉']);}
+  else{IR.streak=0;q.pts=0;sBad();if(IC.mode==='ch')IR.hp--;}
+  document.querySelectorAll('#iopts .xopt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+  const over=IC.mode==='ch'&&IR.hp<=0,last=IR.i===IR.qs.length-1;
+  $('#ifb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'+(IC.mode==='ch'?' – you lost a ❤️':'')}</b><br>${q.exp}${iLine(q)}</div><button class="xbtn main" data-i="next">${over?'Game over – see result':last?'See my result':'Next ▶'}</button>`;
+  iFly(q);
+  $('#ifb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function iResult(box){
+  const qs=IR.qs.filter(q=>q.done),c=qs.filter(q=>q.ok).length,N=qs.length||1,acc=Math.round(c/N*100);
+  const prev=lsGet(IB,{});let nb='';if(prev.s==null||IR.score>prev.s){lsSet(IB,{s:IR.score});if(prev.s!=null)nb='<p class="xsub" style="text-align:center;color:#ffd60a;font-weight:800">🏆 New best score!</p>';}
+  const by={};qs.forEach(q=>{(by[q.tp]=by[q.tp]||[0,0]);by[q.tp][1]++;if(q.ok)by[q.tp][0]++;});
+  const rows=Object.keys(by).map(k=>({k,c:by[k][0],n:by[k][1],p:by[k][0]/by[k][1]}));
+  const weak=rows.length>1?rows.slice().sort((a,b)=>a.p-b.p)[0]:null;
+  const miss=qs.filter(q=>!q.ok);
+  const lost=IC.mode==='ch'&&IR.hp<=0;
+  const rate=lost?'Out of hearts 💔 – try again!':acc>=90?'Integer Champion! 🏅':acc>=70?'Great work! 👏':acc>=50?'Getting there! 💪':'Keep practising! 🌱';
+  box.innerHTML=`<h2 style="text-align:center">${rate}</h2><div class="xhero"><div class="big">${IR.score}</div><div class="of">points</div></div>${nb}
+  <div class="xstats"><div class="xstat"><b>${c}/${N}</b>correct</div><div class="xstat"><b>${acc}%</b>accuracy</div><div class="xstat"><b>🔥 ${IR.best}</b>best streak</div></div>
+  <h4>By topic</h4>${rows.map(r=>`<div class="xch"><div class="l1"><span>${ITP[r.k]}</span><span>${r.c}/${r.n}</span></div><div class="bar"><i style="width:${r.p*100}%;background:${r.p>=.8?'#22c55e':r.p>=.5?'#ffd60a':'#ef4444'}"></i></div></div>`).join('')}
+  ${weak&&weak.p<1?`<p class="xsub">💡 Needs the most practice: <b>${ITP[weak.k]}</b></p>`:''}
+  ${miss.length?'<h4>Revise these</h4>'+miss.map(q=>`<div class="xrev"><div class="q">${q.t} = ${sg(q.ans)}</div>${q.exp}</div>`).join(''):'<p class="xsub" style="text-align:center">Perfect – nothing to revise! 🎉</p>'}
+  <button class="xbtn main" data-i="again">Play again</button><button class="xbtn" data-i="setup">Change settings</button><button class="xbtn" data-i="close">◀ Home</button>`;
+  if(acc>=70&&!lost)uBurst(['🎉','⭐','🚀','✨']);
+}
+function iAct(a,v){
+  if(a==='close'){clearInterval(iTm);$('#intOv').hidden=true;IR=null;return;}
+  if(a==='setup'){IV='setup';iRender();return;}
+  if(a==='tp'){const s=new Set(IC.tp);s.has(v)?s.delete(v):s.add(v);IC.tp=Object.keys(ITP).filter(k=>s.has(k));lsSet(IK,IC);iRender();return;}
+  if(a==='sz'||a==='n'){IC[a]=Number(v);lsSet(IK,IC);iRender();return;}
+  if(a==='mode'){IC.mode=v;lsSet(IK,IC);iRender();return;}
+  if(a==='start'||a==='again'){
+    if(!IC.tp.length)return;
+    IR={qs:Array.from({length:IC.n},(_,k)=>iQ(IC.tp[k%IC.tp.length],IC.sz)),i:0,score:0,streak:0,best:0,hp:3};
+    IR.qs=shuffle(IR.qs);IV='play';iRender();return;}
+  if(a==='ans'){iAns(Number(v));return;}
+  if(a==='next'){
+    const over=IC.mode==='ch'&&IR.hp<=0;
+    if(over||IR.i>=IR.qs.length-1)IV='result';else IR.i++;
+    iRender();$('#intBox').scrollTop=0;return;}
+  if(a==='exit'){IV=IR&&IR.qs.some(q=>q.done)?'result':'setup';iRender();return;}
+}
+function iOpen(){IC=iDef();IV='setup';IR=null;$('#intOv').hidden=false;iRender();$('#intBox').scrollTop=0;}
+$('#intBox').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)iAct(b.dataset.i,b.dataset.v);});
+
 /* ---------- landing page: every game is registered here ---------- */
 const GAMES=[
   {id:'duel',icon:'⚔️',name:'Math Duel',desc:'2-player maths quiz. Play a friend, the computer, or online.',open:()=>{show('setup');renderSetup();}},
   {id:'test',icon:'📝',name:'Maths Basic Test',desc:'Chapter-wise exam for any class, with a report of weak areas.',open:()=>xOpen()},
-  {id:'jumble',icon:'🔤',name:'Word Jumble',desc:'Unscramble jumbled words and put jumbled sentences in order.',open:()=>jOpen()}
+  {id:'jumble',icon:'🔤',name:'Word Jumble',desc:'Unscramble jumbled words and put jumbled sentences in order.',open:()=>jOpen()},
+  {id:'unit',icon:'🐸',name:'Unit Jumper',desc:'Hop between km, m, cm… and count the ×10 / ÷10 jumps. Gets faster!',open:()=>uOpen()},
+  {id:'intq',icon:'➕',name:'Integer Quest',desc:'Learn adding, subtracting, multiplying and dividing negative numbers.',open:()=>iOpen()}
 ];
 $('#hubBrand').innerHTML=document.querySelector('#setup .brand').innerHTML;
 $('#hubList').innerHTML=GAMES.map(g=>`<button class="gcard" data-g="${g.id}"><span class="gi">${g.icon}</span><span><b>${g.name}</b><small>${g.desc}</small></span><span class="go">›</span></button>`).join('');
