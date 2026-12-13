@@ -19,6 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Triods Math Duel</title>
 <style>
 :root{
@@ -203,59 +204,86 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
 #tourOv .champ{text-align:center;font-size:44px;animation:winPop .9s cubic-bezier(.2,1.6,.4,1) both}
 #tourOv .btnrow{display:flex;gap:8px;margin-top:14px}#tourOv .btnrow button{margin-top:0}
 #examOv{align-items:stretch;justify-content:stretch;padding:0;background:var(--bg);z-index:30}
-#examBox{width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));color:var(--ink)}
-#examBox>*{max-width:600px;margin-left:auto;margin-right:auto}
-#examBox h2{margin:0 0 4px;font-size:24px}
-#examBox h4{margin:18px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8aa0ab}
-#examBox .xsub{margin:0 0 6px;font-size:13px;color:#8aa0ab;line-height:1.5}
-#examBox .xrow{display:flex;flex-wrap:wrap;gap:8px}
-#examBox .xchip{min-height:42px;padding:0 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:650;font-size:15px;cursor:pointer}
-#examBox .xchip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#examBox .xcls .xchip{min-width:50px;padding:0}
-#examBox .xin{width:100%;min-height:50px;box-sizing:border-box;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:18px;-webkit-user-select:text;user-select:text}
-#examBox .xbtn{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-#examBox .xbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#examBox .xbtn:disabled{opacity:.4}
-#examBox .xbtn.sm{display:inline-block;width:auto;min-height:38px;padding:0 14px;margin:0;font-size:14px}
-#examBox .xtop{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
-#examBox .xtop .xbtn{margin:0}
-#examBox .xrun{position:sticky;top:calc(-16px - env(safe-area-inset-top));z-index:3;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-top:calc(-16px - env(safe-area-inset-top))}
-#examBox .xmeta{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;gap:8px}
-#examBox .xtime{font-variant-numeric:tabular-nums;font-size:20px;color:var(--accent)}
-#examBox .xtime.low{color:var(--bad)}
-#examBox .xprog{height:5px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}#examBox .xprog i{display:block;height:100%;background:var(--accent)}
-#examBox .xq{margin:18px 0;font-weight:800;font-size:26px;line-height:1.3;white-space:pre-wrap;word-break:break-word}
-#examBox .xmk{font-size:12px;color:#8aa0ab;font-weight:600}
-#examBox .xopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:8px 14px;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:20px;text-align:left;cursor:pointer}
-#examBox .xopt b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
-#examBox .xopt[aria-pressed=true]{border-color:var(--accent);background:var(--p1-soft)}
-#examBox .xopt[aria-pressed=true] b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#examBox .xnav{display:flex;gap:10px;margin-top:16px}#examBox .xnav .xbtn{margin-top:0}
-#examBox .xpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0}
-#examBox .xpal button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-#examBox .xpal button.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-#examBox .xpal button.f{box-shadow:inset 0 0 0 3px #ffd60a}
-#examBox .xpal button.c{outline:2px solid #fff;outline-offset:2px}
-#examBox .xhero{text-align:center;padding:16px 0 4px}
-#examBox .xhero .big{font-size:56px;font-weight:800;color:var(--accent);line-height:1}
-#examBox .xhero .of{font-size:18px;color:#8aa0ab;font-weight:700}
-#examBox .xstats{display:flex;gap:8px;margin:12px 0}
-#examBox .xstat{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12px;color:#8aa0ab}
-#examBox .xstat b{display:block;font-size:22px;color:var(--ink)}
-#examBox .xch{padding:12px 0;border-bottom:1px solid var(--line)}
-#examBox .xch .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
-#examBox .xch .l1 span:last-child{white-space:nowrap}
-#examBox .xch .bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 4px;overflow:hidden}
-#examBox .xch .bar i{display:block;height:100%;border-radius:4px}
-#examBox .xch small{color:#8aa0ab;font-size:12px}
-#examBox .pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:800;margin-left:6px;color:#000}
-#examBox .st-w{background:#ef4444;color:#fff}#examBox .st-a{background:#ffd60a}#examBox .st-s{background:#22c55e}
-#examBox .xrev{padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px}
-#examBox .xrev .q{font-weight:800;white-space:pre-wrap;margin-bottom:6px}
-#examBox .xrev .bad{color:#ef4444;font-weight:700}#examBox .xrev .ok{color:#22c55e;font-weight:700}
-#examBox .xli{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-#examBox .xli small{display:block;color:#8aa0ab;font-size:12px}
-#examBox .xli .r{font-weight:800;color:var(--accent);white-space:nowrap}
+.xbox{width:100%;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));color:var(--ink)}
+.xbox>*{max-width:600px;margin-left:auto;margin-right:auto}
+.xbox h2{margin:0 0 4px;font-size:24px}
+.xbox h4{margin:18px 0 8px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#8aa0ab}
+.xbox .xsub{margin:0 0 6px;font-size:13px;color:#8aa0ab;line-height:1.5}
+.xbox .xrow{display:flex;flex-wrap:wrap;gap:8px}
+.xbox .xchip{min-height:42px;padding:0 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:650;font-size:15px;cursor:pointer}
+.xbox .xchip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.xbox .xcls .xchip{min-width:50px;padding:0}
+.xbox .xin{width:100%;min-height:50px;box-sizing:border-box;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface);color:var(--ink);padding:0 14px;font:inherit;font-size:18px;-webkit-user-select:text;user-select:text}
+.xbox .xbtn{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.xbox .xbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.xbox .xbtn:disabled{opacity:.4}
+.xbox .xbtn.sm{display:inline-block;width:auto;min-height:38px;padding:0 14px;margin:0;font-size:14px}
+.xbox .xtop{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:6px}
+.xbox .xtop .xbtn{margin:0}
+.xbox .xrun{position:sticky;top:calc(-16px - env(safe-area-inset-top));z-index:3;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin-top:calc(-16px - env(safe-area-inset-top))}
+.xbox .xmeta{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;gap:8px}
+.xbox .xtime{font-variant-numeric:tabular-nums;font-size:20px;color:var(--accent)}
+.xbox .xtime.low{color:var(--bad)}
+.xbox .xprog{height:5px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.xbox .xprog i{display:block;height:100%;background:var(--accent)}
+.xbox .xq{margin:18px 0;font-weight:800;font-size:26px;line-height:1.3;white-space:pre-wrap;word-break:break-word}
+.xbox .xmk{font-size:12px;color:#8aa0ab;font-weight:600}
+.xbox .xopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:10px;padding:8px 14px;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:20px;text-align:left;cursor:pointer}
+.xbox .xopt b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font-size:14px}
+.xbox .xopt[aria-pressed=true]{border-color:var(--accent);background:var(--p1-soft)}
+.xbox .xopt[aria-pressed=true] b{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.xbox .xnav{display:flex;gap:10px;margin-top:16px}.xbox .xnav .xbtn{margin-top:0}
+.xbox .xpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:12px 0}
+.xbox .xpal button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.xbox .xpal button.a{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.xbox .xpal button.f{box-shadow:inset 0 0 0 3px #ffd60a}
+.xbox .xpal button.c{outline:2px solid #fff;outline-offset:2px}
+.xbox .xhero{text-align:center;padding:16px 0 4px}
+.xbox .xhero .big{font-size:56px;font-weight:800;color:var(--accent);line-height:1}
+.xbox .xhero .of{font-size:18px;color:#8aa0ab;font-weight:700}
+.xbox .xstats{display:flex;gap:8px;margin:12px 0}
+.xbox .xstat{flex:1;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:12px;color:#8aa0ab}
+.xbox .xstat b{display:block;font-size:22px;color:var(--ink)}
+.xbox .xch{padding:12px 0;border-bottom:1px solid var(--line)}
+.xbox .xch .l1{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.xbox .xch .l1 span:last-child{white-space:nowrap}
+.xbox .xch .bar{height:8px;background:var(--line);border-radius:4px;margin:8px 0 4px;overflow:hidden}
+.xbox .xch .bar i{display:block;height:100%;border-radius:4px}
+.xbox .xch small{color:#8aa0ab;font-size:12px}
+.xbox .pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:800;margin-left:6px;color:#000}
+.xbox .st-w{background:#ef4444;color:#fff}.xbox .st-a{background:#ffd60a}.xbox .st-s{background:#22c55e}
+.xbox .xrev{padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:15px}
+.xbox .xrev .q{font-weight:800;white-space:pre-wrap;margin-bottom:6px}
+.xbox .xrev .bad{color:#ef4444;font-weight:700}.xbox .xrev .ok{color:#22c55e;font-weight:700}
+.xbox .xli{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.xbox .xli small{display:block;color:#8aa0ab;font-size:12px}
+.xbox .xli .r{font-weight:800;color:var(--accent);white-space:nowrap}
+#hub .wrap{max-width:560px;margin:0 auto}
+#hub h1{margin:6px 0 2px}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;padding:16px;border:1.5px solid var(--accent);border-radius:18px;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.gcard:active{transform:scale(.98)}
+.gcard .gi{flex:0 0 56px;height:56px;border-radius:16px;background:var(--p1-soft);display:flex;align-items:center;justify-content:center;font-size:30px}
+.gcard b{display:block;font-size:20px}
+.gcard small{display:block;margin-top:3px;color:#8aa0ab;font-size:13px;line-height:1.4}
+.gcard .go{margin-left:auto;font-size:22px;color:var(--accent)}
+.soon{margin-top:18px;text-align:center;color:#8aa0ab;font-size:13px}
+.homeBtn{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:12px;min-height:38px;padding:0 14px;font:inherit;font-weight:700;margin:0 0 8px;cursor:pointer}
+#jumOv{align-items:stretch;justify-content:stretch;padding:0;background:var(--bg);z-index:30}
+.jslots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 10px;min-height:56px}
+.jslot{min-width:42px;height:52px;padding:0 6px;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.jslot.f{border-color:var(--accent)}
+.jslot.h{border-color:#ffd60a;color:#ffd60a}
+.jsent{display:flex;flex-wrap:wrap;gap:8px;min-height:86px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin:16px 0 10px;align-content:flex-start}
+.jtiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.jtile{min-width:48px;height:52px;padding:0 12px;box-sizing:border-box;border:2px solid var(--accent);border-radius:12px;background:var(--p1-soft);color:var(--ink);font:inherit;font-weight:800;font-size:24px;cursor:pointer}
+.jtile.w{font-size:18px;min-height:46px;height:auto;padding:8px 14px}
+.jtile.used{visibility:hidden}
+.jsent .jtile{background:var(--accent);color:var(--accent-ink)}
+.jok .jslot,.jok.jsent{border-color:#22c55e}
+.jbad{animation:jshake .4s}
+.jbad .jslot,.jbad.jsent{border-color:#ef4444}
+@keyframes jshake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.jclue{text-align:center;font-size:18px;font-weight:700;margin-top:18px;color:#ffd60a}
+.jclue small{display:block;color:#8aa0ab;font-size:12px;font-weight:600;margin-top:2px}
 </style>
 </head>
 <body>
@@ -271,8 +299,19 @@ var done=false;function hide(){if(done)return;done=true;s.classList.add('out');s
 s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
 
 
-<main id="setup" class="screen">
+<main id="hub" class="screen">
   <div class="scroll"><div class="wrap">
+    <div class="brand" id="hubBrand"></div>
+    <h1>Triods Games</h1>
+    <p class="sub">Choose what you want to play.</p>
+    <div id="hubList"></div>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 19</small></p>
+  </div></div>
+</main>
+
+<main id="setup" class="screen" hidden>
+  <div class="scroll"><div class="wrap">
+    <button class="homeBtn" id="homeBtn">◀ Home</button>
     <div class="brand"><img class="logo" alt="Triods Tuition logo" src="data:image/png;base64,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"><div><div class="bname">Triods Tuition</div><div class="tag">Where Dreams Are Nurtured and Realized!</div></div></div>
     <h1>Math Duel</h1>
     <p class="sub" id="intro">Lay the phone flat between two players, one on each side.</p>
@@ -350,9 +389,8 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     </div>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
-    <button class="start alt hofBtn" id="examBtn">📝 Chapter test (exam)</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 18</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 19</small>
   </div>
 </main>
 
@@ -404,7 +442,8 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
 <div class="overlay" id="tourOv" hidden style="z-index:30">
   <div class="dialog" id="tourBox"></div>
 </div>
-<div class="overlay" id="examOv" hidden><div id="examBox"></div></div>
+<div class="overlay" id="jumOv" hidden><div id="jumBox" class="xbox"></div></div>
+<div class="overlay" id="examOv" hidden><div id="examBox" class="xbox"></div></div>
 <div class="overlay" id="hofOv" hidden style="z-index:30">
   <div class="dialog">
     <h3>🏆 Toppers</h3>
@@ -966,7 +1005,7 @@ let G=null,tick=null,gid=0;
 const names=()=>[S.names[0]||'Player 1',S.names[1]||'Player 2'];
 
 let T=null;
-function show(which){if(T&&T.playing&&which==='setup'){tBack();return;}$('#setup').hidden=which!=='setup';$('#game').hidden=which!=='game';$('#lobby').hidden=which!=='lobby';}
+function show(which){if(T&&T.playing&&which==='setup'){tBack();return;}$('#hub').hidden=which!=='hub';$('#setup').hidden=which!=='setup';$('#game').hidden=which!=='game';$('#lobby').hidden=which!=='lobby';}
 function clearAll(){clearInterval(tick);tick=null;if(G){clearTimeout(G.to);}}
 
 function startGame(){
@@ -1482,7 +1521,140 @@ function xAct(a,v){
   if(a==='delall'){if(confirm('Delete ALL exam records on this phone?')){lsSet(EK,[]);xRender();}return;}
 }
 $('#examBox').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b&&!b.disabled)xAct(b.dataset.x,b.dataset.v);});
-$('#examBtn').addEventListener('click',()=>{xOpen();if(XV==='resume'&&XR&&0)xStartTimer();});
+/* ---------- word jumble: unscramble words and sentences ---------- */
+const JW=[
+['cat|Pet that meows','dog|Pet that barks','sun|Shines in the day','moon|Seen in the night sky','star|Twinkles in the sky','fish|Swims in water','bird|Has wings and flies','tree|Has leaves and a trunk','book|You read it','ball|You throw and catch it','milk|White drink from cows','cake|Eaten on birthdays','rain|Water falling from clouds','frog|Green animal that jumps','duck|Says quack','hand|Has five fingers','foot|You walk on it','nose|You smell with it','door|You open it to enter a room','bed|You sleep on it','hat|Worn on the head','shoe|Worn on the foot','bus|Big vehicle for many people','car|Vehicle with four wheels','ship|Sails on the sea','kite|Flies in the wind','pen|Used for writing','bag|Carries school books','cup|You drink tea from it','spoon|Used to eat soup','apple|Red or green fruit','mango|The king of fruits','grape|Small fruit that grows in bunches','lion|King of the jungle','bear|Big furry animal','goat|Farm animal that eats grass','sheep|Gives us wool','horse|You can ride it','tiger|Big striped cat','zebra|Black and white striped animal','clock|Tells the time','chair|You sit on it','table|You eat on it','green|Colour of grass','black|Colour of the night sky','white|Colour of milk','happy|Opposite of sad','smile|Happy face','water|You drink it','bread|Made from flour, eaten with butter'],
+['planet|Earth is one','garden|Place with flowers','window|You look outside through it','kitchen|Room where food is cooked','teacher|Person who teaches','student|Person who studies','school|Place to learn','pencil|Writing tool with lead','eraser|Removes pencil marks','ruler|Used to measure lines','basket|Holds fruits or flowers','flower|Has colourful petals','butterfly|Insect with colourful wings','elephant|Biggest land animal','giraffe|Tallest animal','monkey|Climbs trees and loves bananas','rabbit|Has long ears and hops','turtle|Slow animal with a shell','dolphin|Clever sea animal','penguin|Bird that cannot fly and lives in ice','pumpkin|Big orange vegetable','carrot|Orange vegetable rabbits love','potato|Vegetable that grows underground','tomato|Red vegetable used for ketchup','banana|Yellow curved fruit','orange|A citrus fruit and a colour','cherry|Small red fruit','lemon|Sour yellow fruit','bridge|Crosses a river','castle|Home of a king','island|Land surrounded by water','jungle|Thick forest','desert|Hot dry land with sand','rocket|Travels to space','engine|Makes a vehicle move','mirror|Shows your reflection','blanket|Keeps you warm in bed','umbrella|Protects you from rain','rainbow|Seven colours after rain','thunder|Loud sound in a storm','winter|Coldest season','summer|Hottest season','friend|Someone you like and trust','family|Parents and children','doctor|Treats sick people','farmer|Grows crops','market|Place to buy vegetables','library|Place full of books','picture|You can draw or paint it','circle|Round shape','square|Shape with four equal sides','triangle|Shape with three sides'],
+['adventure|An exciting journey','mountain|Very high hill','volcano|Mountain that erupts','continent|Asia is one','calendar|Shows days and months','telescope|Used to see stars','microscope|Used to see tiny things','magnet|Attracts iron','electricity|Powers lights and fans','oxygen|Gas we breathe','skeleton|All the bones in the body','muscle|Helps the body move','satellite|Orbits a planet','geography|Study of the Earth','history|Study of the past','grammar|Rules of a language','science|Study of nature and experiments','mathematics|Study of numbers','computer|Machine used for typing and browsing','keyboard|Has keys for typing','internet|Connects computers worldwide','passport|Needed to travel abroad','festival|A celebration like Diwali','democracy|Government chosen by the people','president|Head of a republic','capital|City where the government sits','monsoon|Rainy season in India','harvest|Gathering of ripe crops','fossil|Remains of an ancient creature','dinosaur|Giant extinct reptile','galaxy|Huge group of stars','universe|Everything that exists','gravity|Pulls things towards the Earth','energy|Ability to do work','evaporation|Water turning into vapour','pollution|Dirty air, water or land','kingdom|Land ruled by a king','treasure|Hidden gold and jewels','courage|Bravery','honesty|Telling the truth','kindness|Being nice to others','creative|Full of new ideas','delicious|Very tasty','enormous|Very big','ancient|Very old','powerful|Having great strength'],
+['architecture|Design of buildings','biodiversity|Variety of life on Earth','photosynthesis|How plants make food','chlorophyll|Green pigment in leaves','atmosphere|Layer of gases around the Earth','hypothesis|An idea to be tested','experiment|A test in science','equation|Maths statement with an equals sign','polynomial|Expression with many terms','probability|Chance of an event','parallelogram|Four-sided shape with parallel sides','circumference|Distance around a circle','hypotenuse|Longest side of a right triangle','coefficient|Number multiplying a variable','logarithm|Inverse of an exponent','derivative|Rate of change in calculus','integration|Finding the area under a curve','trigonometry|Study of triangles and angles','geometry|Study of shapes','algebra|Maths with letters for numbers','statistics|Study of data','constitution|Document of a country\'s laws','parliament|Law-making body','economics|Study of money and trade','inflation|Rise in prices','ecosystem|Living things and their environment','revolution|Sudden big change','civilization|Advanced human society','renaissance|European rebirth of art and learning','electrolysis|Splitting a substance using electricity','molecule|Group of atoms','chromosome|Carries genes','evolution|Gradual change of species','philosophy|Study of ideas and existence','literature|Poems, novels and plays','vocabulary|Words you know','punctuation|Commas and full stops','pronunciation|How a word is spoken','entrepreneur|Person who starts a business','perseverance|Not giving up']
+].map(b=>b.map(s=>{const k=s.indexOf('|');return {w:s.slice(0,k),c:s.slice(k+1)};}));
+const JS=[
+['The cat sat on the mat.','I like to eat apples.','The sun is very hot.','My dog can run fast.','We go to school daily.','She has a red ball.','Birds can fly in the sky.','I drink milk every morning.','The fish swims in water.','He plays with his friends.','Mother cooks tasty food.','The moon shines at night.','I have two little hands.','Rain falls from the clouds.','This is my new bag.','Our teacher is very kind.','The frog jumps in the pond.','Open the door, please.','A bee makes sweet honey.','We love our country.'],
+['The children are playing in the garden.','My father reads the newspaper every morning.','Elephants are the largest animals on land.','We should always speak the truth.','The teacher gave us homework yesterday.','Please keep your classroom clean.','A rainbow appears after the rain.','The train arrives at the station at noon.','Plants need sunlight to grow well.','My sister sings a beautiful song.','He wakes up early to go for a walk.','The library has thousands of interesting books.','The farmers work in the fields.','I help my mother in the kitchen.','Winter comes after autumn.','The little bird built a nest on the tree.','We light lamps on Diwali night.','Honesty is the best policy.','She wore a blue dress to the party.','The bus stops in front of our school.'],
+['Regular exercise keeps the body strong.','The scientist carried out an experiment in the laboratory.','India became independent on the fifteenth of August.','Water changes into vapour when it is heated.','A good leader listens to everyone before deciding.','The monsoon brings heavy rain to many parts of India.','Reading books improves your vocabulary.','The earth revolves around the sun once a year.','Pollution is harming the environment around us.','He worked hard all year and passed with distinction.','Gravity pulls every object towards the centre of the earth.','Our school organises a sports day every winter.','The museum displays tools used by ancient people.','Planting trees helps to protect our environment.','She practised the piano for one hour.','Teamwork makes difficult tasks much easier.','The captain led his team to a great victory.','Mountains are formed when plates of the earth collide.','Kindness costs nothing but means everything.','A balanced diet keeps the body healthy.'],
+['Photosynthesis is the process by which plants make their own food.','The Constitution of India guarantees fundamental rights to every citizen.','Technology has changed the way people communicate with each other.','Perseverance is the key to academic success.','The hypotenuse is the longest side of a right-angled triangle.','Climate change is one of the greatest challenges facing humanity.','A strong vocabulary helps you express your ideas clearly.','The Renaissance was a period of remarkable creativity in Europe.','Democracy depends on the active participation of its citizens.','Renewable sources of energy are essential for a sustainable future.','The probability of an impossible event is always zero.','Critical thinking allows us to analyse information carefully.','Biodiversity is vital for the balance of every ecosystem.','Great inventions often begin with simple curiosity.','She presented her research findings to the entire faculty.','Education empowers individuals and strengthens societies.','The derivative measures how quickly a function changes.','Responsible citizens respect the rights of others.','Time management is a skill every student should master.','Literature allows us to experience lives different from our own.']
+];
+const jBand=c=>c<=2?0:c<=5?1:c<=8?2:3;
+const JALL=new Set([].concat(...JW).map(x=>x.w));
+const jKey=w=>w.split('').sort().join('');
+const JBK='mathduel.jumble.best',JCFG='mathduel.jumble.cfg';
+let JV='setup',JC=null,JR=null,jTick=null;
+const jDefault=()=>Object.assign({cls:S.cls,mode:'mix',n:10,secs:0},lsGet(JCFG,{}));
+function jScr(w){let a,t=0;do{a=shuffle(w.split(''));t++;}while(a.join('')===w&&t<20);return a;}
+function jScrW(ws){let a,t=0;do{a=shuffle(ws.map((x,i)=>i));t++;}while(a.every((v,i)=>v===i)&&t<20);return a;}
+function jBuild(cfg){
+  const b=jBand(cfg.cls),poolW=shuffle(JW[b].concat(JW[Math.max(0,b-1)])),poolS=shuffle(JS[b].concat(JS[Math.max(0,b-1)]));
+  const nS=cfg.mode==='words'?0:cfg.mode==='sent'?cfg.n:Math.floor(cfg.n/2),nW=cfg.n-nS,qs=[];
+  const seenW=new Set();let wi=0;poolW.forEach(x=>{if(qs.filter(q=>q.t==='w').length<nW&&!seenW.has(x.w)){seenW.add(x.w);qs.push({t:'w',a:x.w,c:x.c,s:jScr(x.w)});}});
+  poolS.slice(0,nS).forEach(t=>{const ws=t.split(' ');qs.push({t:'s',a:t,w:ws,s:jScrW(ws)});});
+  return shuffle(qs);
+}
+const jPts=q=>Math.max(1,10-3*(q.h||0)-(q.x||0));
+function jRenderQ(box){
+  const q=JR.qs[JR.i],N=JR.qs.length;
+  const done=JR.qs.filter(x=>x.d).length;
+  const head=`<div class="xrun"><div class="xmeta"><span>Question ${JR.i+1} of ${N}</span><span class="xtime" id="jTime"></span></div><div class="xmeta" style="margin-top:6px;font-weight:600;color:#8aa0ab"><span>${q.t==='w'?'Unscramble the word':'Put the words in order'}</span><span>Score ${JR.score}</span></div><div class="xprog"><i style="width:${Math.round(done/N*100)}%"></i></div></div>`;
+  if(q.t==='w'){
+    const L=q.a.length;
+    box.innerHTML=head+`<div class="jclue">💡 ${hesc(q.c)}<small>${L} letters${q.h>=1?' · starts with '+q.a[0].toUpperCase():''}${q.h>=2?' · ends with '+q.a[L-1].toUpperCase():''}</small></div>
+      <div class="jslots" id="jSlots">${Array.from({length:L},(_,k)=>`<button class="jslot ${q.p[k]!=null?'f':''}" data-j="unslot" data-v="${k}">${q.p[k]!=null?q.s[q.p[k]].toUpperCase():''}</button>`).join('')}</div>
+      <div class="jtiles">${q.s.map((ch,k)=>`<button class="jtile ${q.p.includes(k)?'used':''}" data-j="tile" data-v="${k}">${ch.toUpperCase()}</button>`).join('')}</div>`;
+  }else{
+    box.innerHTML=head+`<div class="jclue">🧩 Build the sentence<small>The first word has a capital letter and the last word ends the sentence.</small></div>
+      <div class="jsent" id="jSlots">${q.p.map((k,ix)=>`<button class="jtile w" data-j="unslot" data-v="${ix}">${hesc(q.w[k])}</button>`).join('')}</div>
+      <div class="jtiles">${q.s.map(k=>`<button class="jtile w ${q.p.includes(k)?'used':''}" data-j="tile" data-v="${k}">${hesc(q.w[k])}</button>`).join('')}</div>`;
+  }
+  box.innerHTML+=`<div class="xrow" style="margin-top:8px;justify-content:center"><button class="xbtn sm" data-j="clear">Clear</button><button class="xbtn sm" data-j="hint" ${q.t==='s'||q.h>=2?'disabled':''}>💡 Hint (−3)</button><button class="xbtn sm" data-j="skip">Skip</button></div>
+    <button class="xbtn" data-j="exit" style="margin-top:22px">Quit game</button>`;
+  jTimeShow();
+}
+function jTimeShow(){const el=document.getElementById('jTime');if(!el||!JR||!JR.cfg.secs)return;const left=Math.max(0,Math.ceil((JR.dl-Date.now())/1000));el.textContent='⏱ '+left+'s';el.classList.toggle('low',left<=5);}
+function jStartQ(){
+  clearInterval(jTick);const q=JR.qs[JR.i];q.p=[];q.h=0;q.x=0;q.lock=false;
+  if(JR.cfg.secs){JR.dl=Date.now()+JR.cfg.secs*(q.t==='s'?2:1)*1000;jTick=setInterval(()=>{if(!JR)return;jTimeShow();if(Date.now()>=JR.dl)jEnd(false,true);},250);}
+  jRender();
+}
+function jCheck(){
+  const q=JR.qs[JR.i];if(q.lock)return;
+  let got,ok;
+  if(q.t==='w'){got=q.p.map(k=>q.s[k]).join('');ok=got===q.a||(JALL.has(got)&&jKey(got)===jKey(q.a));}
+  else{got=q.p.map(k=>q.w[k]).join(' ');ok=got===q.a;}
+  const el=document.getElementById('jSlots');
+  if(ok){q.lock=true;q.d=1;q.ok=1;q.pts=jPts(q);JR.score+=q.pts;if(el)el.classList.add('jok');setTimeout(()=>jNext(),900);}
+  else{q.x++;if(el){el.classList.add('jbad');}toast(q.t==='w'?'Not a word — try again':'Not quite — try again');setTimeout(()=>{q.p=[];jRender();},650);}
+}
+function jEnd(ok,timeout){ // reveal answer, no points
+  const q=JR.qs[JR.i];if(q.lock)return;q.lock=true;q.d=1;q.ok=0;q.pts=0;clearInterval(jTick);
+  toast(timeout?"Time's up! Answer: "+q.a:'Answer: '+q.a);setTimeout(()=>jNext(),1500);
+}
+function jNext(){
+  clearInterval(jTick);
+  if(!JR)return;
+  if(JR.i>=JR.qs.length-1){jFinish();return;}
+  JR.i++;jStartQ();
+}
+function jFinish(){
+  const R=JR,best=lsGet(JBK,{}),key=[R.cfg.cls,R.cfg.mode,R.cfg.n,R.cfg.secs].join('|'),prev=best[key]||0,isBest=R.score>prev;
+  if(isBest){best[key]=R.score;lsSet(JBK,best);}
+  R.fin={prev,isBest};JV='result';jRender();
+}
+function jRender(){
+  const box=$('#jumBox');if(!box)return;
+  const close='<button class="xbtn sm" data-j="close">✕ Close</button>';
+  if(JV==='setup'){
+    const chip=(k,v,l,on)=>`<button class="xchip" data-j="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+    box.innerHTML=`<div class="xtop"><h2>🔤 Word Jumble</h2>${close}</div><p class="xsub">Unscramble the letters to make a word, or put the jumbled words in order to build a sentence.</p>
+      <h4>Class</h4><div class="xrow xcls">${[1,2,3,4,5,6,7,8,9,10,11,12].map(c=>chip('cls',c,c,JC.cls===c)).join('')}</div>
+      <h4>What to play</h4><div class="xrow">${[['words','Words'],['sent','Sentences'],['mix','Words + Sentences']].map(m=>chip('mode',m[0],m[1],JC.mode===m[0])).join('')}</div>
+      <h4>Number of questions</h4><div class="xrow">${[5,10,15,20].map(n=>chip('n',n,n,JC.n===n)).join('')}</div>
+      <h4>Time per question</h4><div class="xrow">${[0,20,40,60].map(s=>chip('secs',s,s?s+' sec':'No timer',JC.secs===s)).join('')}</div>
+      <p class="xsub" style="margin-top:8px">Sentences get double the time. Points: 10 per question, −3 for each hint, −1 for each wrong try.</p>
+      <button class="xbtn main" data-j="start">Start</button>`;return;
+  }
+  if(JV==='run'){jRenderQ(box);return;}
+  if(JV==='result'){
+    const R=JR,qs=R.qs,cor=qs.filter(q=>q.ok).length,w=qs.filter(q=>q.t==='w'),s=qs.filter(q=>q.t==='s');
+    const miss=qs.filter(q=>!q.ok);
+    box.innerHTML=`<div class="xtop"><h2>Result</h2>${close}</div>
+      <div class="xhero"><div class="big">${R.score}<span class="of"> pts</span></div><div class="of">${cor} of ${qs.length} correct${R.fin.isBest&&R.score>0?' · 🏅 New best!':R.fin.prev?' · Best: '+R.fin.prev:''}</div></div>
+      <div class="xstats">${w.length?`<div class="xstat"><b>${w.filter(q=>q.ok).length}/${w.length}</b>Words</div>`:''}${s.length?`<div class="xstat"><b>${s.filter(q=>q.ok).length}/${s.length}</b>Sentences</div>`:''}<div class="xstat"><b>${qs.reduce((n,q)=>n+(q.h||0),0)}</b>Hints used</div></div>
+      ${miss.length?`<h4>Missed (${miss.length})</h4>${miss.map(q=>`<div class="xrev"><div class="q">${hesc(q.a)}</div><small style="color:#8aa0ab">${q.t==='w'?hesc(q.c):'Sentence'}</small></div>`).join('')}`:'<p class="xsub">Perfect — you got every one! 🎉</p>'}
+      <button class="xbtn main" data-j="again">Play again</button><button class="xbtn" data-j="newset">Change settings</button>`;
+    return;
+  }
+}
+function jAct(a,v){
+  if(a==='close'){clearInterval(jTick);$('#jumOv').hidden=true;JR=null;return;}
+  if(['cls','n','secs'].includes(a)){JC[a]=+v;return jRender();}
+  if(a==='mode'){JC.mode=v;return jRender();}
+  if(a==='start'||a==='again'){
+    lsSet(JCFG,JC);const qs=jBuild(JC);if(!qs.length){toast('No questions available');return;}
+    try{goFS();}catch(e){}
+    JR={cfg:{...JC},qs,i:0,score:0};JV='run';jStartQ();return;
+  }
+  if(a==='newset'){clearInterval(jTick);JV='setup';return jRender();}
+  if(JV!=='run'||!JR)return;
+  const q=JR.qs[JR.i];if(q.lock)return;
+  if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;jRender();}return;}
+  if(a==='tile'){const k=+v;if(q.p.includes(k))return;q.p.push(k);jRender();if(q.p.length===(q.t==='w'?q.a.length:q.w.length))jCheck();return;}
+  if(a==='unslot'){q.p.splice(+v,1);return jRender();}
+  if(a==='clear'){q.p=[];return jRender();}
+  if(a==='hint'){if(q.t==='w'&&q.h<2){q.h++;toast('Hint used (−3 points)');jRender();}return;}
+  if(a==='skip'){return jEnd(false,false);}
+}
+function jOpen(){JC=jDefault();JV='setup';JR=null;$('#jumOv').hidden=false;jRender();}
+$('#jumBox').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)jAct(b.dataset.j,b.dataset.v);});
+
+/* ---------- landing page: every game is registered here ---------- */
+const GAMES=[
+  {id:'duel',icon:'⚔️',name:'Math Duel',desc:'2-player maths quiz. Play a friend, the computer, or online.',open:()=>{show('setup');renderSetup();}},
+  {id:'test',icon:'📝',name:'Maths Basic Test',desc:'Chapter-wise exam for any class, with a report of weak areas.',open:()=>xOpen()},
+  {id:'jumble',icon:'🔤',name:'Word Jumble',desc:'Unscramble jumbled words and put jumbled sentences in order.',open:()=>jOpen()}
+];
+$('#hubBrand').innerHTML=document.querySelector('#setup .brand').innerHTML;
+$('#hubList').innerHTML=GAMES.map(g=>`<button class="gcard" data-g="${g.id}"><span class="gi">${g.icon}</span><span><b>${g.name}</b><small>${g.desc}</small></span><span class="go">›</span></button>`).join('');
+$('#hubList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=GAMES.find(x=>x.id===b.dataset.g);if(g)g.open();});
+$('#homeBtn').addEventListener('click',()=>{show('hub');});
 const calcHTML=(c,w)=>`<div class="calc">✓ ${c} correct − ✗ ${w} wrong = <b>${c-w}</b> points</div>`;
 function endGame(){
   clearAll();G.phase='end';
