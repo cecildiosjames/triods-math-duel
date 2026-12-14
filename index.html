@@ -338,7 +338,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <h1>Triods Games</h1>
     <p class="sub">Choose what you want to play.</p>
     <div id="hubList"></div>
-    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 22</small></p>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 23</small></p>
   </div></div>
 </main>
 
@@ -423,7 +423,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 22</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 23</small>
   </div>
 </main>
 
@@ -497,6 +497,53 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
 </div>
 <div class="toast" id="toast" hidden></div>
 
+<script>
+/* Link with the Triods Tuition app. Opened from a student's page, every finished game sends its score to the teachers; opened from the teacher app there is just the way back. Without the link this does nothing. */
+(function(){
+  var TM=null,OK=/^https:\/\/triods-attendance\.[a-z0-9-]+\.workers\.dev(\/|$)/;
+  try{
+    var m=/[#&]tm=([^&]+)/.exec(location.hash||'');
+    if(m){TM=JSON.parse(decodeURIComponent(m[1]));sessionStorage.setItem('tm',JSON.stringify(TM));try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+    else{var s=sessionStorage.getItem('tm');if(s)TM=JSON.parse(s);}
+  }catch(e){TM=null;}
+  if(!TM||!OK.test(String(TM.r||'')))TM=null;
+  var api=TM?new URL(TM.r).origin:'',QK='triods-tm-queue';
+  var q=function(){try{return JSON.parse(localStorage.getItem(QK)||'[]');}catch(e){return [];}};
+  var qs=function(a){try{localStorage.setItem(QK,JSON.stringify(a.slice(-60)));}catch(e){}};
+  var busy=null;
+  function flush(){
+    if(!TM||!TM.t)return Promise.resolve();
+    if(busy)return busy;
+    busy=(function next(){
+      var a=q();if(!a.length)return Promise.resolve();
+      var rec=a[0];
+      return fetch(api+'/game/score',{method:'POST',headers:{'content-type':'application/json','x-game':TM.t},body:JSON.stringify(rec),keepalive:true})
+        .then(function(r){if(r.status>=500||r.status===429)throw 0;var b=q();b.shift();qs(b);return next();});
+    })().catch(function(){}).then(function(){busy=null;});
+    return busy;
+  }
+  window.tmReport=function(rec){
+    if(!TM||!TM.t)return;
+    rec.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    var a=q();a.push(rec);qs(a);flush();
+  };
+  window.tmBack=function(){
+    if(!TM)return;
+    Promise.race([flush(),new Promise(function(r){setTimeout(r,1500);})]).then(function(){location.href=TM.r;});
+  };
+  window.tmOn=!!TM;window.tmName=TM&&TM.n||'';
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!TM)return;
+    var b=document.createElement('button');b.id='tmBack';b.type='button';b.textContent='⬅ Triods';b.setAttribute('aria-label','Back to the Triods Tuition app');
+    b.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:6px;z-index:60;background:#062634;color:#fff;border:1.5px solid #00d1ff;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif;opacity:.92';
+    b.addEventListener('click',window.tmBack);document.body.appendChild(b);
+    var st=document.createElement('style');st.textContent='body:has(#game:not([hidden])) #tmBack,body:has(.overlay:not([hidden])) #tmBack{display:none}';document.head.appendChild(st); /* never over a running game or a full-screen game page, where it could be tapped by mistake */
+    var c=document.createElement('button');c.className='gcard';c.type='button';c.innerHTML='<span class="gi">⬅️</span><span><b>Back to Triods app</b><small>Leave the games and go back</small></span><span class="go">›</span>';
+    c.addEventListener('click',window.tmBack);var l=document.getElementById('hubList');if(l&&l.parentNode)l.parentNode.insertBefore(c,l.nextSibling);
+    flush();
+  });
+})();
+</script>
 <script>
 //#GEN-START
 const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
@@ -1225,6 +1272,7 @@ const chalKey=c=>[c.mode,c.cls,c.lvl,c.mode==='marathon'?c.mlen:c.count].concat(
 const chalText=c=>`${ord(c.cls)} std · ${LVN[c.lvl]} · `+(c.mode==='marathon'?`Marathon ${c.mlen%60?c.mlen+' sec':(c.mlen/60)+' min'}`:`Duel ${c.count} questions`)+(c.bot==null?'':` · vs ${BOTL[c.bot]} bot`);
 const hofTop=(d,ck)=>Object.values(d.r).filter(x=>x.ck===ck).sort((a,b)=>b.sc-a.sc||a.w-b.w||a.t-b.t);
 function hofAdd(name,c,sc,cr,wr,won){
+  try{window.tmReport&&tmReport({kind:c.mode,pname:name,score:sc,correct:cr,wrong:wr,won:!!won,cls:c.cls,lvl:c.lvl,bot:c.bot!=null});}catch(e){}
   const d=hofLoad(),ck=chalKey(c),nm=validName(name),top=hofTop(d,ck)[0];let out='';
   if(!nm){return top?`<div class="recTo">Record to beat: ${hesc(top.name)} · ${top.sc}</div>`:'';}
   const l=nm.toLowerCase(),pl=d.p[l]||(d.p[l]={name:nm,g:0,w:0});pl.name=nm;pl.g++;if(won)pl.w++;
@@ -1429,6 +1477,7 @@ function xFinish(auto){
   const sc=xScore(XR),c=XR.cfg;
   const rec={id:Date.now(),name:XR.name||'Student',t:Date.now(),cls:c.cls,lvl:c.lvl,marks:c.marks,neg:c.neg,n:XR.qs.length,mins:c.mins,taken:Math.round((Date.now()-XR.t0)/1000),score:sc.score,max:sc.max,cor:sc.cor,wr:sc.wr,sk:sc.sk,chap:sc.chap,qs:XR.qs.map(q=>({id:q.id,q:q.q,o:q.o,a:q.a,p:q.p}))};
   const h=xHist();h.unshift(rec);h.forEach((r,i)=>{if(i>=40)delete r.qs;});lsSet(EK,h.slice(0,600));
+  try{window.tmReport&&tmReport({kind:'exam',pname:rec.name,score:sc.score,max:sc.max,correct:sc.cor,wrong:sc.wr,total:rec.n,cls:c.cls,lvl:c.lvl});}catch(e){}
   lsSet(EP,null);XR=null;XSel=rec;XV='result';if(auto)toast("Time's up — exam submitted");xRender();
 }
 function xResume(){XR=lsGet(EP,null);if(XR&&XR.qs&&XR.qs.length){XV='resume';}else{XR=null;XV='setup';}}
@@ -1632,6 +1681,7 @@ function jFinish(){
   if(JM){const more=mpPush(JM,JR.score,JR.qs.filter(q=>q.ok).length,JR.qs.length);JV=more?'handoff':'board';jRender();return;}
   const R=JR,best=lsGet(JBK,{}),key=[R.cfg.cls,R.cfg.mode,R.cfg.n,R.cfg.secs].join('|'),prev=best[key]||0,isBest=R.score>prev;
   if(isBest){best[key]=R.score;lsSet(JBK,best);}
+  try{window.tmReport&&tmReport({kind:'jumble',pname:window.tmName,score:R.score,correct:R.qs.filter(q=>q.ok).length,total:R.qs.length,cls:R.cfg.cls});}catch(e){}
   R.fin={prev,isBest};JV='result';jRender();
 }
 function jRender(){
@@ -1834,6 +1884,7 @@ function uAns(i){
 }
 function uResult(box){
   const qs=UR.qs.filter(q=>q.done),c=qs.filter(q=>q.ok).length,N=qs.length||1,acc=Math.round(c/N*100);
+  if(!UR.rep){UR.rep=1;try{window.tmReport&&tmReport({kind:'units',pname:window.tmName,score:UR.score,correct:c,total:qs.length,cls:null});}catch(e){}}
   const grp=(f)=>{const a=qs.filter(f);return a.length?`${a.filter(q=>q.ok).length}/${a.length}`:'–';};
   const prev=lsGet(UB,{});let nb='';if(prev.s==null||UR.score>prev.s){lsSet(UB,{s:UR.score});if(prev.s!=null)nb='<p class="xsub" style="text-align:center;color:#ffd60a;font-weight:800">🏆 New best score!</p>';}
   const miss=qs.filter(q=>!q.ok);
@@ -1977,6 +2028,7 @@ function iAns(i){
 }
 function iResult(box){
   const qs=IR.qs.filter(q=>q.done),c=qs.filter(q=>q.ok).length,N=qs.length||1,acc=Math.round(c/N*100);
+  if(!IR.rep){IR.rep=1;try{window.tmReport&&tmReport({kind:'integers',pname:window.tmName,score:IR.score,correct:c,total:qs.length,cls:null});}catch(e){}}
   const prev=lsGet(IB,{});let nb='';if(prev.s==null||IR.score>prev.s){lsSet(IB,{s:IR.score});if(prev.s!=null)nb='<p class="xsub" style="text-align:center;color:#ffd60a;font-weight:800">🏆 New best score!</p>';}
   const by={};qs.forEach(q=>{(by[q.tp]=by[q.tp]||[0,0]);by[q.tp][1]++;if(q.ok)by[q.tp][0]++;});
   const rows=Object.keys(by).map(k=>({k,c:by[k][0],n:by[k][1],p:by[k][0]/by[k][1]}));
