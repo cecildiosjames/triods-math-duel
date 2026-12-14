@@ -10,3 +10,6 @@ Two-player maths quiz for classes 1 to 12 by **Triods Tuition**.
 - Installable: Android (Chrome: Install app), iPhone (Safari: Share, Add to Home Screen). Same-phone play works offline.
 
 Plain HTML/JS, no build step. Online play uses PeerJS (peer-to-peer, loaded only when needed).
+
+## Link with the Triods Tuition app
+When opened from the Triods app (the link carries `#tm=…`), finished games send their score to the teachers, and a **⬅ Triods** button / "Back to Triods app" card returns to the app. Opened normally, nothing changes. Only `https://triods-attendance.*.workers.dev` return addresses are accepted.
