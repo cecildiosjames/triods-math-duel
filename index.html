@@ -338,7 +338,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <h1>Triods Games</h1>
     <p class="sub">Choose what you want to play.</p>
     <div id="hubList"></div>
-    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 21</small></p>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 22</small></p>
   </div></div>
 </main>
 
@@ -423,7 +423,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 21</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 22</small>
   </div>
 </main>
 
@@ -1574,7 +1574,7 @@ const JALL=new Set([].concat(...JW).map(x=>x.w));
 const jKey=w=>w.split('').sort().join('');
 const JBK='mathduel.jumble.best',JCFG='mathduel.jumble.cfg';
 let JV='setup',JC=null,JR=null,jTick=null;
-const jDefault=()=>Object.assign({cls:S.cls,mode:'mix',n:10,secs:0},lsGet(JCFG,{}));
+const jDefault=()=>Object.assign({cls:S.cls,mode:'mix',n:10,secs:0,pl:1},lsGet(JCFG,{}));
 function jScr(w){let a,t=0;do{a=shuffle(w.split(''));t++;}while(a.join('')===w&&t<20);return a;}
 function jScrW(ws){let a,t=0;do{a=shuffle(ws.map((x,i)=>i));t++;}while(a.every((v,i)=>v===i)&&t<20);return a;}
 function jBuild(cfg){
@@ -1629,6 +1629,7 @@ function jNext(){
   JR.i++;jStartQ();
 }
 function jFinish(){
+  if(JM){const more=mpPush(JM,JR.score,JR.qs.filter(q=>q.ok).length,JR.qs.length);JV=more?'handoff':'board';jRender();return;}
   const R=JR,best=lsGet(JBK,{}),key=[R.cfg.cls,R.cfg.mode,R.cfg.n,R.cfg.secs].join('|'),prev=best[key]||0,isBest=R.score>prev;
   if(isBest){best[key]=R.score;lsSet(JBK,best);}
   R.fin={prev,isBest};JV='result';jRender();
@@ -1644,9 +1645,12 @@ function jRender(){
       <h4>Number of questions</h4><div class="xrow">${[5,10,15,20].map(n=>chip('n',n,n,JC.n===n)).join('')}</div>
       <h4>Time per question</h4><div class="xrow">${[0,20,40,60].map(s=>chip('secs',s,s?s+' sec':'No timer',JC.secs===s)).join('')}</div>
       <p class="xsub" style="margin-top:8px">Sentences get double the time. Points: 10 per question, −3 for each hint, −1 for each wrong try.</p>
+      ${mpSetupHTML('j',JC.pl)}
       <button class="xbtn main" data-j="start">Start</button>`;return;
   }
   if(JV==='run'){jRenderQ(box);return;}
+  if(JV==='handoff'){box.innerHTML=mpHandoffHTML('j',JM);return;}
+  if(JV==='board'){box.innerHTML=mpBoardHTML('j',JM,'newset');mpFx();return;}
   if(JV==='result'){
     const R=JR,qs=R.qs,cor=qs.filter(q=>q.ok).length,w=qs.filter(q=>q.t==='w'),s=qs.filter(q=>q.t==='s');
     const miss=qs.filter(q=>!q.ok);
@@ -1659,18 +1663,19 @@ function jRender(){
   }
 }
 function jAct(a,v){
-  if(a==='close'){clearInterval(jTick);$('#jumOv').hidden=true;JR=null;return;}
-  if(['cls','n','secs'].includes(a)){JC[a]=+v;return jRender();}
+  if(a==='close'){clearInterval(jTick);$('#jumOv').hidden=true;JR=null;JM=null;return;}
+  if(['cls','n','secs','pl'].includes(a)){JC[a]=+v;return jRender();}
+  if(a==='mpgo'&&JM){JR={cfg:{...JC},qs:mpQs(JM),i:0,score:0};JV='run';jStartQ();return;}
   if(a==='mode'){JC.mode=v;return jRender();}
   if(a==='start'||a==='again'){
     lsSet(JCFG,JC);const qs=jBuild(JC);if(!qs.length){toast('No questions available');return;}
     try{goFS();}catch(e){}
-    JR={cfg:{...JC},qs,i:0,score:0};JV='run';jStartQ();return;
+    JM=JC.pl>1?mpStart(JC.pl,qs):null;JR={cfg:{...JC},qs:JM?mpQs(JM):qs,i:0,score:0};JV='run';jStartQ();return;
   }
-  if(a==='newset'){clearInterval(jTick);JV='setup';return jRender();}
+  if(a==='newset'){clearInterval(jTick);JM=null;JV='setup';return jRender();}
   if(JV!=='run'||!JR)return;
   const q=JR.qs[JR.i];if(q.lock)return;
-  if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;jRender();}return;}
+  if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;JM=null;jRender();}return;}
   if(a==='tile'){const k=+v;if(q.p.includes(k))return;q.p.push(k);jRender();if(q.p.length===(q.t==='w'?q.a.length:q.w.length))jCheck();return;}
   if(a==='unslot'){q.p.splice(+v,1);return jRender();}
   if(a==='undo'){q.p.pop();return jRender();}
@@ -1678,8 +1683,39 @@ function jAct(a,v){
   if(a==='hint'){if(q.t==='w'&&q.h<2){q.h++;toast('Hint used (−3 points)');jRender();}return;}
   if(a==='skip'){return jEnd(false,false);}
 }
-function jOpen(){JC=jDefault();JV='setup';JR=null;$('#jumOv').hidden=false;jRender();}
+function jOpen(){JM=null;JC=jDefault();JV='setup';JR=null;$('#jumOv').hidden=false;jRender();}
 $('#jumBox').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)jAct(b.dataset.j,b.dataset.v);});
+
+/* ---------- shared multiplayer (same phone, take turns, same questions) ---------- */
+const MPK='mathduel.mp.names';
+let JM=null,UM=null,IM=null;
+const mpNames=()=>lsGet(MPK,['','','','']);
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mpnm')){const n=mpNames().slice();n[+t.dataset.mpn]=t.value;lsSet(MPK,n);}});
+function mpStart(pl,qs){const nm=mpNames();return {pl,names:Array.from({length:pl},(_,i)=>(nm[i]||'').trim()||'Player '+(i+1)),idx:0,base:JSON.parse(JSON.stringify(qs)),res:[]};}
+const mpQs=M=>JSON.parse(JSON.stringify(M.base));
+function mpPush(M,score,c,n){M.res.push({name:M.names[M.idx],score,c,n});M.idx++;return M.idx<M.pl;}
+function mpSetupHTML(a,pl){
+  const nm=mpNames();
+  return `<h4>Players</h4><div class="xrow">${[1,2,3,4].map(k=>`<button class="xchip" data-${a}="pl" data-v="${k}" aria-pressed="${pl===k}">${k===1?'Solo':k+' players'}</button>`).join('')}</div>
+  ${pl>1?`<p class="xsub" style="margin-top:6px">Take turns on the same phone. Everyone gets the <b>same questions</b>; the highest score wins.</p>`+Array.from({length:pl},(_,i)=>`<input class="xin mpnm" style="margin-top:8px" data-mpn="${i}" maxlength="14" placeholder="Player ${i+1} name" value="${hesc(nm[i]||'')}" autocomplete="off">`).join(''):''}`;
+}
+function mpHandoffHTML(a,M){
+  const last=M.res[M.res.length-1];
+  return `<div class="xhero" style="padding-top:40px"><div style="font-size:64px">📱➡️</div><h2>Pass the phone to</h2><div class="big" style="font-size:40px;margin:8px 0">${hesc(M.names[M.idx])}</div>
+  <p class="xsub">Player ${M.idx+1} of ${M.pl} · same questions for everyone</p>
+  <p class="xsub">${hesc(last.name)} scored <b>${last.score}</b> points (${last.c}/${last.n} correct)</p></div>
+  <button class="xbtn main" data-${a}="mpgo">I'm ready ▶</button>`;
+}
+function mpBoardHTML(a,M,setupAct){
+  const r=M.res.map((x,i)=>({...x,i})).sort((p,q)=>q.score-p.score||q.c-p.c);
+  const tie=r.length>1&&r[0].score===r[1].score&&r[0].c===r[1].c;
+  const tops=r.filter(x=>x.score===r[0].score&&x.c===r[0].c);
+  const medal=['🥇','🥈','🥉','4️⃣'];
+  return `<div class="xhero"><div style="font-size:64px">🏆</div><h2>${tie?"It's a tie!":hesc(r[0].name)+' wins!'}</h2>${tie?`<p class="xsub">${tops.map(x=>hesc(x.name)).join(' & ')}</p>`:''}</div>
+  <h4>Scoreboard</h4>${r.map((x,k)=>`<div class="xch"><div class="l1"><span>${medal[r.findIndex(y=>y.score===x.score&&y.c===x.c)]} ${hesc(x.name)}</span><span>${x.score} pts</span></div><small>${x.c} of ${x.n} correct</small></div>`).join('')}
+  <button class="xbtn main" data-${a}="again">Rematch (new questions)</button><button class="xbtn" data-${a}="${setupAct}">Change settings</button><button class="xbtn" data-${a}="close">◀ Home</button>`;
+}
+const mpFx=()=>uBurst(['🏆','🎉','⭐','✨']);
 
 /* ---------- Unit Jumper: measurement conversion ---------- */
 const UL={len:['km','hm','dam','m','dm','cm','mm'],mass:['kg','hg','dag','g','dg','cg','mg'],cap:['kl','hl','dal','l','dl','cl','ml']};
@@ -1688,7 +1724,7 @@ const UCH=['🐸','🐰','🦘','🐵'];
 const ULV=[{n:'Easy',lo:1,hi:2,up:false},{n:'Medium',lo:2,hi:4,up:false},{n:'Hard',lo:3,hi:6,up:false},{n:'Expert',lo:1,hi:6,up:true}];
 const UK='mathduel.unit.cfg',UB='mathduel.unit.best';
 let UC=null,UR=null,UV='setup',uTok=0,uTm=[];
-const uDef=()=>Object.assign({fam:'len',lvl:1,n:10,typ:'mix',ch:0,turbo:true},lsGet(UK,{}));
+const uDef=()=>Object.assign({fam:'len',lvl:1,n:10,typ:'mix',ch:0,turbo:true,pl:1},lsGet(UK,{}));
 const uFmt=x=>{let s=Number(x.toFixed(8)).toString();if(/e/i.test(s))s=x.toFixed(8).replace(/0+$/,'').replace(/\.$/,'');return s;};
 const uMul=(d,n)=>(d>0?'×':'÷')+'1'+'0'.repeat(n);
 function uQ(cfg){
@@ -1741,10 +1777,13 @@ function uRender(){
     <h4>Hopper</h4><div class="xrow">${UCH.map((c,i)=>chip('ch',i,c)).join('')}</div>
     <div class="xrow" style="margin-top:12px"><button class="xchip" data-u="turbo" aria-pressed="${UC.turbo}">⚡ Turbo – hops get faster with your streak</button></div>
     <details class="ruleb"><summary>📘 The unit ladder</summary>Length: km → hm → dam → m → dm → cm → mm<br>Mass: kg → hg → dag → g → dg → cg → mg<br>Capacity: kl → hl → dal → l → dl → cl → ml<br>Each step to the <b>right</b> is <b>×10</b>. Each step to the <b>left</b> is <b>÷10</b>.</details>
+    ${mpSetupHTML('u',UC.pl)}
     <button class="xbtn main" data-u="start">▶ Start jumping</button>`;
     return;
   }
   if(UV==='result'){uResult(box);return;}
+  if(UV==='handoff'){box.innerHTML=mpHandoffHTML('u',UM);return;}
+  if(UV==='board'){box.innerHTML=mpBoardHTML('u',UM,'setup');mpFx();return;}
   const q=UR.qs[UR.i],N=UR.qs.length,U=q.u;
   const pads=U.map((u,i)=>`<div class="upad ${i===q.to?'t':''}" id="up${i}">${u.toUpperCase()}</div>`).join('');
   box.innerHTML=`<div class="xrun"><div class="xmeta"><span>Jump ${UR.i+1} of ${N}</span><span>${UR.streak>=2?`<span class="ubadge">🔥 ${UR.streak} streak</span> `:''}⭐ ${UR.score}</span></div><div class="xprog"><i style="width:${UR.i/N*100}%"></i></div></div>
@@ -1811,24 +1850,26 @@ function uResult(box){
   if(acc>=70)uBurst(['🎉','⭐','🐸','✨']);
 }
 function uAct(a,v){
-  if(a==='close'){uClear();$('#unitOv').hidden=true;UR=null;return;}
-  if(a==='setup'){UV='setup';uRender();return;}
-  if(['fam','lvl','n','typ','ch'].includes(a)){UC[a]=(a==='fam'||a==='typ')?v:Number(v);lsSet(UK,UC);uRender();return;}
+  if(a==='close'){uClear();$('#unitOv').hidden=true;UR=null;UM=null;return;}
+  if(a==='setup'){UM=null;UV='setup';uRender();return;}
+  if(['fam','lvl','n','typ','ch','pl'].includes(a)){UC[a]=(a==='fam'||a==='typ')?v:Number(v);lsSet(UK,UC);uRender();return;}
   if(a==='turbo'){UC.turbo=!UC.turbo;lsSet(UK,UC);uRender();return;}
-  if(a==='start'||a==='again'){UR={qs:Array.from({length:UC.n},()=>uQ(UC)),i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
+  if(a==='mpgo'&&UM){UR={qs:mpQs(UM),i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
+  if(a==='start'||a==='again'){const qs=Array.from({length:UC.n},()=>uQ(UC));UM=UC.pl>1?mpStart(UC.pl,qs):null;UR={qs:UM?mpQs(UM):qs,i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
   if(a==='replay'){if(UR&&!UR.qs[UR.i].done)uHop();return;}
   if(a==='ans'){uAns(Number(v));return;}
-  if(a==='next'){if(UR.i>=UR.qs.length-1){UV='result';uClear();}else UR.i++;uRender();$('#unitBox').scrollTop=0;return;}
-  if(a==='exit'){if(UR&&UR.qs.some(q=>q.done)){UV='result';uClear();uRender();}else{UV='setup';uClear();uRender();}return;}
+  if(a==='next'){if(UR.i>=UR.qs.length-1){uClear();if(UM){UV=mpPush(UM,UR.score,UR.qs.filter(q=>q.ok).length,UR.qs.length)?'handoff':'board';}else UV='result';}else UR.i++;uRender();$('#unitBox').scrollTop=0;return;}
+  if(a==='exit'){if(UM||!(UR&&UR.qs.some(q=>q.done))){UM=null;UV='setup';uClear();uRender();}else{UV='result';uClear();uRender();}return;}
 }
-function uOpen(){UC=uDef();UV='setup';UR=null;$('#unitOv').hidden=false;uRender();$('#unitBox').scrollTop=0;}
+function uOpen(){UM=null;UC=uDef();UV='setup';UR=null;$('#unitOv').hidden=false;uRender();$('#unitBox').scrollTop=0;}
 $('#unitBox').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)uAct(b.dataset.u,b.dataset.v);});
 
 /* ---------- Integer Quest: negative numbers ---------- */
 const IK='mathduel.int.cfg',IB='mathduel.int.best';
 const ITP={add:'Addition',sub:'Subtraction',mul:'Multiplication',div:'Division',mix:'Mixed (BODMAS)'};
 let IC=null,IR=null,IV='setup',iTm=null;
-const iDef=()=>Object.assign({tp:['add','sub'],sz:10,mode:'ch',n:10},lsGet(IK,{}));
+const iCh=()=>IC.mode==='ch'&&IC.pl<2;
+const iDef=()=>Object.assign({tp:['add','sub'],sz:10,mode:'ch',n:10,pl:1},lsGet(IK,{}));
 const sg=n=>n<0?'−'+(-n):''+n,wp=n=>n<0?'('+sg(n)+')':''+n;
 const rn=(m)=>{let x=0;while(!x)x=Math.floor(Math.random()*(2*m+1))-m;return x;};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -1908,12 +1949,16 @@ function iRender(){
     <b>Subtract:</b> minus a negative = plus. (5 − (−3) = 5 + 3)<br>
     <b>× and ÷:</b> same signs → positive, different signs → negative.<br>
     <b>Mixed:</b> do × and ÷ before + and −.</details>
+    ${mpSetupHTML('i',IC.pl)}
+    ${IC.pl>1?'<p class="xsub">Hearts are off in multiplayer so everyone answers the same questions.</p>':''}
     <button class="xbtn main" data-i="start" ${IC.tp.length?'':'disabled'}>▶ Start quest</button>`;
     return;
   }
   if(IV==='result'){iResult(box);return;}
+  if(IV==='handoff'){box.innerHTML=mpHandoffHTML('i',IM);return;}
+  if(IV==='board'){box.innerHTML=mpBoardHTML('i',IM,'setup');mpFx();return;}
   const q=IR.qs[IR.i],N=IR.qs.length;
-  box.innerHTML=`<div class="xrun"><div class="xmeta"><span>Question ${IR.i+1} of ${N}</span><span>${IC.mode==='ch'?`<span class="hearts">${'❤️'.repeat(IR.hp)}${'🖤'.repeat(3-IR.hp)}</span> `:''}${IR.streak>=2?`<span class="ubadge">🔥 ${IR.streak}</span> `:''}⭐ ${IR.score}</span></div><div class="xprog"><i style="width:${IR.i/N*100}%"></i></div></div>
+  box.innerHTML=`<div class="xrun"><div class="xmeta"><span>Question ${IR.i+1} of ${N}</span><span>${iCh()?`<span class="hearts">${'❤️'.repeat(IR.hp)}${'🖤'.repeat(3-IR.hp)}</span> `:''}${IR.streak>=2?`<span class="ubadge">🔥 ${IR.streak}</span> `:''}⭐ ${IR.score}</span></div><div class="xprog"><i style="width:${IR.i/N*100}%"></i></div></div>
   <p class="xsub" style="margin-top:10px;text-align:center">${ITP[q.tp]}</p>
   <div class="xq" style="text-align:center;font-size:34px">${q.t} = ?</div>
   <div id="iopts">${q.opts.map((o,i)=>`<button class="xopt" data-i="ans" data-v="${i}"><b>${'ABCD'[i]}</b><span class="t">${sg(o)}</span></button>`).join('')}</div><div id="ifb"></div>
@@ -1923,10 +1968,10 @@ function iAns(i){
   const q=IR.qs[IR.i];if(q.done)return;q.done=true;
   const ok=q.opts[i]===q.ans;q.ok=ok;
   if(ok){IR.streak++;IR.best=Math.max(IR.best,IR.streak);q.pts=10+Math.min(10,2*(IR.streak-1));IR.score+=q.pts;sGood();if(IR.streak>=3)uBurst(['🔥','⭐','✨','🎉']);}
-  else{IR.streak=0;q.pts=0;sBad();if(IC.mode==='ch')IR.hp--;}
+  else{IR.streak=0;q.pts=0;sBad();if(iCh())IR.hp--;}
   document.querySelectorAll('#iopts .xopt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
-  const over=IC.mode==='ch'&&IR.hp<=0,last=IR.i===IR.qs.length-1;
-  $('#ifb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'+(IC.mode==='ch'?' – you lost a ❤️':'')}</b><br>${q.exp}${iLine(q)}</div><button class="xbtn main" data-i="next">${over?'Game over – see result':last?'See my result':'Next ▶'}</button>`;
+  const over=iCh()&&IR.hp<=0,last=IR.i===IR.qs.length-1;
+  $('#ifb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'+(iCh()?' – you lost a ❤️':'')}</b><br>${q.exp}${iLine(q)}</div><button class="xbtn main" data-i="next">${over?'Game over – see result':last?'See my result':'Next ▶'}</button>`;
   iFly(q);
   $('#ifb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -1937,7 +1982,7 @@ function iResult(box){
   const rows=Object.keys(by).map(k=>({k,c:by[k][0],n:by[k][1],p:by[k][0]/by[k][1]}));
   const weak=rows.length>1?rows.slice().sort((a,b)=>a.p-b.p)[0]:null;
   const miss=qs.filter(q=>!q.ok);
-  const lost=IC.mode==='ch'&&IR.hp<=0;
+  const lost=iCh()&&IR.hp<=0;
   const rate=lost?'Out of hearts 💔 – try again!':acc>=90?'Integer Champion! 🏅':acc>=70?'Great work! 👏':acc>=50?'Getting there! 💪':'Keep practising! 🌱';
   box.innerHTML=`<h2 style="text-align:center">${rate}</h2><div class="xhero"><div class="big">${IR.score}</div><div class="of">points</div></div>${nb}
   <div class="xstats"><div class="xstat"><b>${c}/${N}</b>correct</div><div class="xstat"><b>${acc}%</b>accuracy</div><div class="xstat"><b>🔥 ${IR.best}</b>best streak</div></div>
@@ -1948,23 +1993,24 @@ function iResult(box){
   if(acc>=70&&!lost)uBurst(['🎉','⭐','🚀','✨']);
 }
 function iAct(a,v){
-  if(a==='close'){clearInterval(iTm);$('#intOv').hidden=true;IR=null;return;}
-  if(a==='setup'){IV='setup';iRender();return;}
+  if(a==='close'){clearInterval(iTm);$('#intOv').hidden=true;IR=null;IM=null;return;}
+  if(a==='setup'){IM=null;IV='setup';iRender();return;}
   if(a==='tp'){const s=new Set(IC.tp);s.has(v)?s.delete(v):s.add(v);IC.tp=Object.keys(ITP).filter(k=>s.has(k));lsSet(IK,IC);iRender();return;}
-  if(a==='sz'||a==='n'){IC[a]=Number(v);lsSet(IK,IC);iRender();return;}
+  if(a==='sz'||a==='n'||a==='pl'){IC[a]=Number(v);lsSet(IK,IC);iRender();return;}
   if(a==='mode'){IC.mode=v;lsSet(IK,IC);iRender();return;}
   if(a==='start'||a==='again'){
     if(!IC.tp.length)return;
-    IR={qs:Array.from({length:IC.n},(_,k)=>iQ(IC.tp[k%IC.tp.length],IC.sz)),i:0,score:0,streak:0,best:0,hp:3};
-    IR.qs=shuffle(IR.qs);IV='play';iRender();return;}
+    const qs=shuffle(Array.from({length:IC.n},(_,k)=>iQ(IC.tp[k%IC.tp.length],IC.sz)));
+    IM=IC.pl>1?mpStart(IC.pl,qs):null;IR={qs:IM?mpQs(IM):qs,i:0,score:0,streak:0,best:0,hp:3};IV='play';iRender();return;}
+  if(a==='mpgo'&&IM){IR={qs:mpQs(IM),i:0,score:0,streak:0,best:0,hp:3};IV='play';iRender();return;}
   if(a==='ans'){iAns(Number(v));return;}
   if(a==='next'){
-    const over=IC.mode==='ch'&&IR.hp<=0;
-    if(over||IR.i>=IR.qs.length-1)IV='result';else IR.i++;
+    const over=iCh()&&IR.hp<=0;
+    if(over||IR.i>=IR.qs.length-1){if(IM)IV=mpPush(IM,IR.score,IR.qs.filter(q=>q.ok).length,IR.qs.length)?'handoff':'board';else IV='result';}else IR.i++;
     iRender();$('#intBox').scrollTop=0;return;}
-  if(a==='exit'){IV=IR&&IR.qs.some(q=>q.done)?'result':'setup';iRender();return;}
+  if(a==='exit'){IV=!IM&&IR&&IR.qs.some(q=>q.done)?'result':'setup';IM=null;iRender();return;}
 }
-function iOpen(){IC=iDef();IV='setup';IR=null;$('#intOv').hidden=false;iRender();$('#intBox').scrollTop=0;}
+function iOpen(){IM=null;IC=iDef();IV='setup';IR=null;$('#intOv').hidden=false;iRender();$('#intBox').scrollTop=0;}
 $('#intBox').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)iAct(b.dataset.i,b.dataset.v);});
 
 /* ---------- landing page: every game is registered here ---------- */
