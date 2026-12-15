@@ -300,6 +300,34 @@ h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.3px}
 .hearts{letter-spacing:2px}
 .ruleb{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px;line-height:1.55}
 .ruleb summary{font-weight:800;cursor:pointer}
+.xbox.ftfm{padding:0;overflow:hidden}
+.xbox.ftfm .ftf{height:100%;max-width:none;margin:0;display:flex;flex-direction:column}
+.fp{flex:1;min-height:0;overflow:hidden;box-sizing:border-box;padding:8px 14px;display:flex;flex-direction:column;gap:4px}
+.fp.top{transform:rotate(180deg);padding-bottom:calc(8px + env(safe-area-inset-top));background:rgba(255,122,26,.08)}
+.fp.bot{padding-bottom:calc(8px + env(safe-area-inset-bottom));background:rgba(0,209,255,.06)}
+.fmid{display:flex;justify-content:center;gap:10px;align-items:center;padding:4px 8px;background:var(--bg);border-top:2px solid var(--accent);border-bottom:2px solid #ff7a1a}
+.fmid .xbtn{margin:0;min-height:32px;font-size:13px}
+.fh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;gap:8px}
+.fh span{font-variant-numeric:tabular-nums;color:#8aa0ab;font-weight:700;font-size:13px}
+.fp .uask{font-size:17px;margin:2px 0}
+.fp .ubd{padding:40px 2px 6px;margin:2px 0}
+.fp .uch{font-size:26px;top:8px}
+.fp .upad{font-size:11px;padding:6px 0 4px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp .xopt{min-height:44px;margin-top:0;padding:4px 8px;justify-content:center;font-size:18px}
+.fp .xopt b{display:none}
+.fp .xopt .t{font-size:19px}
+.fp .xq{margin:6px 0;font-size:26px;text-align:center}
+.fp .ff{min-height:22px;font-weight:800;font-size:14px;text-align:center}
+.fp .jslot{min-width:30px;height:38px;font-size:18px;padding:0 4px}
+.fp .jslots{gap:5px}
+.fp .jtile{min-width:36px;height:40px;padding:0 8px;font-size:18px}
+.fp .jtile.w{font-size:14px;height:34px}
+.fp .jtile:disabled{opacity:.35}
+.fp .jclue{margin:2px 0;padding:6px 10px;font-size:14px}
+.fp .jclue small{display:inline;margin-left:6px}
+.fp .jtiles{gap:6px}
+.fp .xbtn.sm{min-height:34px;padding:0 10px;font-size:13px}
 @media (prefers-reduced-motion:reduce){.uch.hop span{animation:none}}
 .jslots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 10px;min-height:56px}
 .jslot{min-width:42px;height:52px;padding:0 6px;box-sizing:border-box;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -338,7 +366,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <h1>Triods Games</h1>
     <p class="sub">Choose what you want to play.</p>
     <div id="hubList"></div>
-    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 23</small></p>
+    <p class="soon">More games are coming soon.<br><small id="verHub" style="opacity:.6">Version 24</small></p>
   </div></div>
 </main>
 
@@ -423,7 +451,7 @@ s.addEventListener('click',hide);setTimeout(hide,2400);});</script>
     <button class="start alt hofBtn" id="hofBtn">🏆 Toppers</button>
     <button class="start alt hofBtn" id="tourBtn">🏟 Group tournament</button>
     <small id="sumLine"></small>
-    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 23</small>
+    <small id="verTag" style="display:block;opacity:.55;margin-top:4px">Version 24</small>
   </div>
 </main>
 
@@ -1633,7 +1661,7 @@ function jBuild(cfg){
   poolS.slice(0,nS).forEach(t=>{const ws=t.split(' ');qs.push({t:'s',a:t,w:ws,s:jScrW(ws)});});
   return shuffle(qs);
 }
-const jPts=q=>Math.max(1,10-3*(q.h||0)-(q.x||0));
+const jPts=q=>Math.max(1,10-3*(q.h||0));
 function jRenderQ(box){
   const q=JR.qs[JR.i],N=JR.qs.length;
   const done=JR.qs.filter(x=>x.d).length;
@@ -1652,9 +1680,12 @@ function jRenderQ(box){
     <button class="xbtn" data-j="exit" style="margin-top:22px">Quit game</button>`;
   jTimeShow();
 }
-function jTimeShow(){const el=document.getElementById('jTime');if(!el||!JR||!JR.cfg.secs)return;const left=Math.max(0,Math.ceil((JR.dl-Date.now())/1000));el.textContent='⏱ '+left+'s';el.classList.toggle('low',left<=5);}
+function jTimeShow(){const els=document.querySelectorAll('#jTime,.jtf');if(!els.length||!JR||!JR.cfg.secs)return;const left=Math.max(0,Math.ceil((JR.dl-Date.now())/1000));els.forEach(el=>{el.textContent='⏱ '+left+'s';el.classList.toggle('low',left<=5);});}
 function jStartQ(){
   clearInterval(jTick);const q=JR.qs[JR.i];q.p=[];q.h=0;q.x=0;q.lock=false;
+  if(JR.f){q.pp=[[],[]];q.lk=[false,false];q.end=false;q.win=-1;q.msg=['',''];
+    if(JR.cfg.secs){JR.dl=Date.now()+JR.cfg.secs*(q.t==='s'?2:1)*1000;jTick=setInterval(()=>{if(!JR)return;jTimeShow();if(Date.now()>=JR.dl&&!q.end){q.end=true;clearInterval(jTick);jRender();setTimeout(()=>jNext(),1800);}},250);}
+    jRender();return;}
   if(JR.cfg.secs){JR.dl=Date.now()+JR.cfg.secs*(q.t==='s'?2:1)*1000;jTick=setInterval(()=>{if(!JR)return;jTimeShow();if(Date.now()>=JR.dl)jEnd(false,true);},250);}
   jRender();
 }
@@ -1665,7 +1696,7 @@ function jCheck(){
   else{got=q.p.map(k=>q.w[k]).join(' ');ok=got===q.a;}
   const el=document.getElementById('jSlots');
   if(ok){q.lock=true;q.d=1;q.ok=1;q.pts=jPts(q);JR.score+=q.pts;if(el)el.classList.add('jok');setTimeout(()=>jNext(),900);}
-  else{q.x++;if(el){el.classList.add('jbad');}toast(q.t==='w'?'Not a word — try again':'Not quite — try again');setTimeout(()=>{q.p=[];jRender();},650);}
+  else{q.x++;JR.score-=2;if(el){el.classList.add('jbad');}toast((q.t==='w'?'Not a word':'Not quite')+' (−2 points) — try again');setTimeout(()=>{q.p=[];jRender();},650);}
 }
 function jEnd(ok,timeout){ // reveal answer, no points
   const q=JR.qs[JR.i];if(q.lock)return;q.lock=true;q.d=1;q.ok=0;q.pts=0;clearInterval(jTick);
@@ -1678,6 +1709,7 @@ function jNext(){
   JR.i++;jStartQ();
 }
 function jFinish(){
+  if(JR.f){JV='fboard';jRender();return;}
   if(JM){const more=mpPush(JM,JR.score,JR.qs.filter(q=>q.ok).length,JR.qs.length);JV=more?'handoff':'board';jRender();return;}
   const R=JR,best=lsGet(JBK,{}),key=[R.cfg.cls,R.cfg.mode,R.cfg.n,R.cfg.secs].join('|'),prev=best[key]||0,isBest=R.score>prev;
   if(isBest){best[key]=R.score;lsSet(JBK,best);}
@@ -1686,6 +1718,7 @@ function jFinish(){
 }
 function jRender(){
   const box=$('#jumBox');if(!box)return;
+  box.classList.toggle('ftfm',JV==='run'&&!!JR&&!!JR.f);
   const close='<button class="xbtn sm" data-j="close">✕ Close</button>';
   if(JV==='setup'){
     const chip=(k,v,l,on)=>`<button class="xchip" data-j="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
@@ -1694,11 +1727,12 @@ function jRender(){
       <h4>What to play</h4><div class="xrow">${[['words','Words'],['sent','Sentences'],['mix','Words + Sentences']].map(m=>chip('mode',m[0],m[1],JC.mode===m[0])).join('')}</div>
       <h4>Number of questions</h4><div class="xrow">${[5,10,15,20].map(n=>chip('n',n,n,JC.n===n)).join('')}</div>
       <h4>Time per question</h4><div class="xrow">${[0,20,40,60].map(s=>chip('secs',s,s?s+' sec':'No timer',JC.secs===s)).join('')}</div>
-      <p class="xsub" style="margin-top:8px">Sentences get double the time. Points: 10 per question, −3 for each hint, −1 for each wrong try.</p>
+      <p class="xsub" style="margin-top:8px">Sentences get double the time. Points: 10 per question, −3 for each hint, −2 for each wrong try.</p>
       ${mpSetupHTML('j',JC.pl)}
       <button class="xbtn main" data-j="start">Start</button>`;return;
   }
-  if(JV==='run'){jRenderQ(box);return;}
+  if(JV==='run'){JR.f?jRenderF(box):jRenderQ(box);return;}
+  if(JV==='fboard'){const F=JR.f,qs=JR.qs;box.innerHTML=mpBoardHTML('j',{res:[0,1].map(p=>({name:F.names[p],score:F.score[p],c:qs.filter(q=>q.win===p).length,n:qs.length}))},'newset','<p class="xsub" style="text-align:center">The count shows how many rounds each player solved first.</p>');mpFx();return;}
   if(JV==='handoff'){box.innerHTML=mpHandoffHTML('j',JM);return;}
   if(JV==='board'){box.innerHTML=mpBoardHTML('j',JM,'newset');mpFx();return;}
   if(JV==='result'){
@@ -1712,7 +1746,43 @@ function jRender(){
     return;
   }
 }
-function jAct(a,v){
+function jRenderF(box){
+  const q=JR.qs[JR.i],N=JR.qs.length,F=JR.f,w=q.t==='w',L=w?q.a.length:q.w.length;
+  const panel=p=>{
+    const pp=q.pp[p],dis=q.end||q.lk[p];
+    const slots=w?`<div class="jslots" style="margin:4px 0;min-height:42px">${Array.from({length:L},(_,k)=>`<span class="jslot ${pp[k]!=null?'f':''}">${pp[k]!=null?q.s[pp[k]].toUpperCase():''}</span>`).join('')}</div>`:`<div class="jsent" style="min-height:52px;margin:4px 0;padding:6px">${pp.map(k=>`<span class="jtile w">${hesc(q.w[k])}</span>`).join('')}</div>`;
+    const tiles=`<div class="jtiles">${q.s.map((x,k)=>{const lab=w?x.toUpperCase():hesc(q.w[x]),val=w?k:x;return `<button class="jtile ${w?'':'w'} ${pp.includes(val)?'used':''}" data-j="tile" data-p="${p}" data-v="${val}" ${dis||pp.includes(val)?'disabled':''}>${lab}</button>`;}).join('')}</div>`;
+    let msg=q.msg[p];
+    if(q.end)msg=q.win<0?'⏹ No one got it':(q.win===p?'🎉 You got it first! +10':'👏 '+hesc(F.names[q.win])+' got it first')+'<br><small>Answer: '+hesc(q.a)+'</small>';
+    else if(q.lk[p])msg='Skipped – waiting for the other player';
+    return `<div class="fh"><b>${hesc(F.names[p])}</b><span>Q${JR.i+1}/${N} · <i class="jtf" style="font-style:normal"></i> ⭐ ${F.score[p]}</span></div>
+      <div class="jclue">${w?'💡 '+hesc(q.c)+'<small>'+L+' letters</small>':'🧩 Build the sentence'}</div>${slots}${tiles}
+      <div class="xrow" style="justify-content:center;margin-top:4px"><button class="xbtn sm" data-j="undo" data-p="${p}" ${pp.length&&!dis?'':'disabled'}>⌫ Undo</button><button class="xbtn sm" data-j="clear" data-p="${p}" ${pp.length&&!dis?'':'disabled'}>Clear</button><button class="xbtn sm" data-j="skip" data-p="${p}" ${dis?'disabled':''}>Skip</button></div>
+      <div class="ff">${msg}</div>`;
+  };
+  box.innerHTML=`<div class="ftf"><div class="fp top">${panel(1)}</div><div class="fmid"><button class="xbtn sm" data-j="exit">✕ Quit</button></div><div class="fp bot">${panel(0)}</div></div>`;
+  jTimeShow();
+}
+function jActF(a,v,p){
+  const q=JR.qs[JR.i];p=+p;
+  if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;jRender();}return;}
+  if(q.end||q.lk[p])return;
+  if(a==='tile'){
+    const k=+v;if(q.pp[p].includes(k))return;q.pp[p].push(k);q.msg[p]='';
+    const w=q.t==='w';
+    if(q.pp[p].length===(w?q.a.length:q.w.length)){
+      const got=w?q.pp[p].map(i=>q.s[i]).join(''):q.pp[p].map(i=>q.w[i]).join(' ');
+      const ok=w?(got===q.a||(JALL.has(got)&&jKey(got)===jKey(q.a))):got===q.a;
+      if(ok){q.win=p;q.end=true;JR.f.score[p]+=10;sGood();clearInterval(jTick);jRender();setTimeout(()=>jNext(),1800);return;}
+      JR.f.score[p]-=2;q.pp[p]=[];q.msg[p]='❌ Not right −2';sBad();
+    }
+    return jRender();
+  }
+  if(a==='undo'){q.pp[p].pop();return jRender();}
+  if(a==='clear'){q.pp[p]=[];return jRender();}
+  if(a==='skip'){q.lk[p]=true;if(q.lk[0]&&q.lk[1]){q.end=true;clearInterval(jTick);jRender();setTimeout(()=>jNext(),1800);}else jRender();}
+}
+function jAct(a,v,p){
   if(a==='close'){clearInterval(jTick);$('#jumOv').hidden=true;JR=null;JM=null;return;}
   if(['cls','n','secs','pl'].includes(a)){JC[a]=+v;return jRender();}
   if(a==='mpgo'&&JM){JR={cfg:{...JC},qs:mpQs(JM),i:0,score:0};JV='run';jStartQ();return;}
@@ -1720,9 +1790,10 @@ function jAct(a,v){
   if(a==='start'||a==='again'){
     lsSet(JCFG,JC);const qs=jBuild(JC);if(!qs.length){toast('No questions available');return;}
     try{goFS();}catch(e){}
-    JM=JC.pl>1?mpStart(JC.pl,qs):null;JR={cfg:{...JC},qs:JM?mpQs(JM):qs,i:0,score:0};JV='run';jStartQ();return;
+    JM=mpTurn(JC.pl)?mpStart(JC.pl,qs):null;JR={cfg:{...JC},qs:JM?mpQs(JM):qs,i:0,score:0};if(JC.pl===9)JR.f=mpF();JV='run';jStartQ();return;
   }
   if(a==='newset'){clearInterval(jTick);JM=null;JV='setup';return jRender();}
+  if(JV==='run'&&JR&&JR.f)return jActF(a,v,p);
   if(JV!=='run'||!JR)return;
   const q=JR.qs[JR.i];if(q.lock)return;
   if(a==='exit'){if(confirm('Quit this game?')){clearInterval(jTick);JV='setup';JR=null;JM=null;jRender();}return;}
@@ -1734,20 +1805,22 @@ function jAct(a,v){
   if(a==='skip'){return jEnd(false,false);}
 }
 function jOpen(){JM=null;JC=jDefault();JV='setup';JR=null;$('#jumOv').hidden=false;jRender();}
-$('#jumBox').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)jAct(b.dataset.j,b.dataset.v);});
+$('#jumBox').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b&&!b.disabled)jAct(b.dataset.j,b.dataset.v,b.dataset.p);});
 
 /* ---------- shared multiplayer (same phone, take turns, same questions) ---------- */
 const MPK='mathduel.mp.names';
 let JM=null,UM=null,IM=null;
 const mpNames=()=>lsGet(MPK,['','','','']);
+const mpTurn=pl=>pl>1&&pl<9;
+const mpF=()=>{const nm=mpNames();return{names:[0,1].map(i=>(nm[i]||'').trim()||'Player '+(i+1)),score:[0,0],streak:[0,0],best:[0,0]};};
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mpnm')){const n=mpNames().slice();n[+t.dataset.mpn]=t.value;lsSet(MPK,n);}});
 function mpStart(pl,qs){const nm=mpNames();return {pl,names:Array.from({length:pl},(_,i)=>(nm[i]||'').trim()||'Player '+(i+1)),idx:0,base:JSON.parse(JSON.stringify(qs)),res:[]};}
 const mpQs=M=>JSON.parse(JSON.stringify(M.base));
 function mpPush(M,score,c,n){M.res.push({name:M.names[M.idx],score,c,n});M.idx++;return M.idx<M.pl;}
 function mpSetupHTML(a,pl){
   const nm=mpNames();
-  return `<h4>Players</h4><div class="xrow">${[1,2,3,4].map(k=>`<button class="xchip" data-${a}="pl" data-v="${k}" aria-pressed="${pl===k}">${k===1?'Solo':k+' players'}</button>`).join('')}</div>
-  ${pl>1?`<p class="xsub" style="margin-top:6px">Take turns on the same phone. Everyone gets the <b>same questions</b>; the highest score wins.</p>`+Array.from({length:pl},(_,i)=>`<input class="xin mpnm" style="margin-top:8px" data-mpn="${i}" maxlength="14" placeholder="Player ${i+1} name" value="${hesc(nm[i]||'')}" autocomplete="off">`).join(''):''}`;
+  return `<h4>Players</h4><div class="xrow">${[1,2,3,4].map(k=>`<button class="xchip" data-${a}="pl" data-v="${k}" aria-pressed="${pl===k}">${k===1?'Solo':k+' players'}</button>`).join('')}<button class="xchip" data-${a}="pl" data-v="9" aria-pressed="${pl===9}">⚔️ Face to face (2)</button></div>
+  ${pl>1?`<p class="xsub" style="margin-top:6px">${pl===9?'Two players, one phone: sit on <b>opposite sides</b>. Both play the same question at the same time on their own half of the screen.':'Take turns on the same phone. Everyone gets the <b>same questions</b>; the highest score wins.'}</p>`+Array.from({length:pl===9?2:pl},(_,i)=>`<input class="xin mpnm" style="margin-top:8px" data-mpn="${i}" maxlength="14" placeholder="Player ${i+1} name" value="${hesc(nm[i]||'')}" autocomplete="off">`).join(''):''}`;
 }
 function mpHandoffHTML(a,M){
   const last=M.res[M.res.length-1];
@@ -1756,14 +1829,14 @@ function mpHandoffHTML(a,M){
   <p class="xsub">${hesc(last.name)} scored <b>${last.score}</b> points (${last.c}/${last.n} correct)</p></div>
   <button class="xbtn main" data-${a}="mpgo">I'm ready ▶</button>`;
 }
-function mpBoardHTML(a,M,setupAct){
+function mpBoardHTML(a,M,setupAct,extra){
   const r=M.res.map((x,i)=>({...x,i})).sort((p,q)=>q.score-p.score||q.c-p.c);
   const tie=r.length>1&&r[0].score===r[1].score&&r[0].c===r[1].c;
   const tops=r.filter(x=>x.score===r[0].score&&x.c===r[0].c);
   const medal=['🥇','🥈','🥉','4️⃣'];
   return `<div class="xhero"><div style="font-size:64px">🏆</div><h2>${tie?"It's a tie!":hesc(r[0].name)+' wins!'}</h2>${tie?`<p class="xsub">${tops.map(x=>hesc(x.name)).join(' & ')}</p>`:''}</div>
   <h4>Scoreboard</h4>${r.map((x,k)=>`<div class="xch"><div class="l1"><span>${medal[r.findIndex(y=>y.score===x.score&&y.c===x.c)]} ${hesc(x.name)}</span><span>${x.score} pts</span></div><small>${x.c} of ${x.n} correct</small></div>`).join('')}
-  <button class="xbtn main" data-${a}="again">Rematch (new questions)</button><button class="xbtn" data-${a}="${setupAct}">Change settings</button><button class="xbtn" data-${a}="close">◀ Home</button>`;
+  ${extra||''}<button class="xbtn main" data-${a}="again">Rematch (new questions)</button><button class="xbtn" data-${a}="${setupAct}">Change settings</button><button class="xbtn" data-${a}="close">◀ Home</button>`;
 }
 const mpFx=()=>uBurst(['🏆','🎉','⭐','✨']);
 
@@ -1814,6 +1887,7 @@ function uExp(q){
 function uClear(){uTok++;uTm.forEach(clearTimeout);uTm=[];}
 function uRender(){
   const box=$('#unitBox');
+  box.classList.toggle('ftfm',UV==='play'&&!!UR&&!!UR.f);
   if(UV==='setup'){
     const best=lsGet(UB,{}),bs=best.s!=null?`<p class="xsub">🏆 Best: ${best.s} points</p>`:'';
     const chip=(k,v,l)=>`<button class="xchip" data-u="${k}" data-v="${v}" aria-pressed="${String(UC[k])===String(v)}">${l}</button>`;
@@ -1832,6 +1906,9 @@ function uRender(){
     return;
   }
   if(UV==='result'){uResult(box);return;}
+  if(UV==='fboard'){const F=UR.f,qs=UR.qs;const miss=qs.filter(q=>q.fa&&q.fa.some(x=>x&&!x.ok));
+    box.innerHTML=mpBoardHTML('u',{res:[0,1].map(p=>({name:F.names[p],score:F.score[p],c:qs.filter(q=>q.fa&&q.fa[p]&&q.fa[p].ok).length,n:qs.length}))},'setup',miss.length?'<h4>Revise these</h4>'+miss.map(q=>`<div class="xrev"><div class="q">${q.typ==='jump'?`${q.u[q.from].toUpperCase()} → ${q.u[q.to].toUpperCase()}`:`${uFmt(q.v)} ${q.u[q.from]} = ? ${q.u[q.to]}`}</div>${uExp(q)}</div>`).join(''):'');mpFx();return;}
+  if(UV==='play'&&UR.f){uRenderF(box);return;}
   if(UV==='handoff'){box.innerHTML=mpHandoffHTML('u',UM);return;}
   if(UV==='board'){box.innerHTML=mpBoardHTML('u',UM,'setup');mpFx();return;}
   const q=UR.qs[UR.i],N=UR.qs.length,U=q.u;
@@ -1840,30 +1917,30 @@ function uRender(){
   <div class="uask">${q.typ==='jump'?`Jump from <em>${U[q.from].toUpperCase()}</em> to <em>${U[q.to].toUpperCase()}</em><br><small style="font-weight:600;color:#8aa0ab">Multiply or divide by?</small>`:`<em>${uFmt(q.v)} ${U[q.from]}</em> = ? <em>${U[q.to]}</em>`}</div>
   <div class="ubd"><div class="uch" id="uch"><span>${UCH[UC.ch]}</span></div><div class="upads">${pads}</div><div class="uwave"></div></div>
   <div class="xrow" style="justify-content:center"><button class="xbtn sm" data-u="replay">🔁 Watch again</button></div>
-  <div id="uopts">${q.opts.map((o,i)=>`<button class="xopt" data-u="ans" data-v="${i}" disabled><b>${'ABCD'[i]}</b><span class="t">${typeof o==='string'?o:o}${q.typ==='val'?' '+U[q.to]:''}</span></button>`).join('')}</div><div id="ufb"></div>
+  <div id="uopts" class="uoptw">${q.opts.map((o,i)=>`<button class="xopt" data-u="ans" data-v="${i}" disabled><b>${'ABCD'[i]}</b><span class="t">${typeof o==='string'?o:o}${q.typ==='val'?' '+U[q.to]:''}</span></button>`).join('')}</div><div id="ufb"></div>
   <button class="xbtn" data-u="exit" style="margin-top:22px">Quit game</button>`;
   uHop();
 }
 function uPos(i){return (i+.5)/7*100;}
 function uHop(){
-  uClear();const tok=uTok,q=UR.qs[UR.i],ch=$('#uch');if(!ch)return;
-  const base=UC.turbo?Math.max(300,720*Math.pow(.88,Math.min(UR.streak,8))):720;
-  ch.style.transition='none';ch.style.left=uPos(q.from)+'%';
-  document.querySelectorAll('.upad').forEach(p=>p.classList.remove('on'));
-  const on=$('#up'+q.from);if(on)on.classList.add('on');
+  uClear();const tok=uTok,q=UR.qs[UR.i];
+  const bds=[...document.querySelectorAll('.ubd')];if(!bds.length)return;
+  const setOn=i=>bds.forEach(bd=>{bd.querySelectorAll('.upad').forEach(p=>p.classList.remove('on'));const e=bd.querySelectorAll('.upad')[i];if(e)e.classList.add('on');});
+  const stk=UR.f?Math.max(UR.f.streak[0],UR.f.streak[1]):UR.streak;
+  const base=UC.turbo?Math.max(300,720*Math.pow(.88,Math.min(stk,8))):720;
+  bds.forEach(bd=>{const c=bd.querySelector('.uch');c.style.transition='none';c.style.left=uPos(q.from)+'%';});
+  setOn(q.from);
   let t=380,k=0;
   for(let i=q.from;i!==q.to;){
-    i+=q.d;const idx=i,dur=Math.max(110,base*Math.pow(.72,k));k++;
+    i+=q.d;const idx=i,dur=Math.max(110,base*Math.pow(.72,k));k++;const kk=k;
     uTm.push(setTimeout(()=>{if(tok!==uTok)return;
-      const c=$('#uch');if(!c)return;
-      c.style.setProperty('--hd',dur+'ms');c.style.transition='left '+dur+'ms linear';c.style.left=uPos(idx)+'%';
-      c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');
-      document.querySelectorAll('.upad').forEach(p=>p.classList.remove('on'));
-      uTm.push(setTimeout(()=>{if(tok!==uTok)return;const p=$('#up'+idx);if(p)p.classList.add('on');beep(300+idx*60+k*40,.06,'triangle',.08);},dur*0.7));
+      bds.forEach(c0=>{const c=c0.querySelector('.uch');c.style.setProperty('--hd',dur+'ms');c.style.transition='left '+dur+'ms linear';c.style.left=uPos(idx)+'%';c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');});
+      setOn(-1);
+      uTm.push(setTimeout(()=>{if(tok!==uTok)return;setOn(idx);beep(300+idx*60+kk*40,.06,'triangle',.08);},dur*0.7));
     },t));
     t+=dur+30;
   }
-  uTm.push(setTimeout(()=>{if(tok!==uTok)return;document.querySelectorAll('#uopts .xopt').forEach(b=>b.disabled=false);},t+60));
+  uTm.push(setTimeout(()=>{if(tok!==uTok)return;document.querySelectorAll('.uoptw .xopt').forEach(b=>b.disabled=false);},t+60));
   UR.hopEnd=t+60;
 }
 function uBurst(emo){
@@ -1875,11 +1952,11 @@ function uAns(i){
   const q=UR.qs[UR.i];if(q.done)return;q.done=true;uClear();
   const ok=q.opts[i]===q.ans;q.ok=ok;
   if(ok){UR.streak++;UR.best=Math.max(UR.best,UR.streak);const pts=10+Math.min(10,2*(UR.streak-1));q.pts=pts;UR.score+=pts;sGood();if(UR.streak>=3)uBurst(['🔥','⭐','✨','🎉']);}
-  else{UR.streak=0;q.pts=0;sBad();}
+  else{UR.streak=0;q.pts=-5;UR.score-=5;sBad();}
   document.querySelectorAll('#uopts .xopt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
   const ch=$('#uch');if(ch){ch.style.transition='left .2s';ch.style.left=uPos(q.to)+'%';const p=$('#up'+q.to);document.querySelectorAll('.upad').forEach(x=>x.classList.remove('on'));if(p)p.classList.add('on');}
   const last=UR.i===UR.qs.length-1;
-  $('#ufb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'}</b>${ok&&UR.streak>=3?' <span class="ubadge">🔥 '+UR.streak+' in a row</span>':''}<br>${uExp(q)}</div><button class="xbtn main" data-u="next">${last?'See my result':'Next jump ▶'}</button>`;
+  $('#ufb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite −5'}</b>${ok&&UR.streak>=3?' <span class="ubadge">🔥 '+UR.streak+' in a row</span>':''}<br>${uExp(q)}</div><button class="xbtn main" data-u="next">${last?'See my result':'Next jump ▶'}</button>`;
   $('#ufb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function uResult(box){
@@ -1900,20 +1977,48 @@ function uResult(box){
   <button class="xbtn main" data-u="again">Play again</button><button class="xbtn" data-u="setup">Change settings</button><button class="xbtn" data-u="close">◀ Home</button>`;
   if(acc>=70)uBurst(['🎉','⭐','🐸','✨']);
 }
-function uAct(a,v){
+function uRenderF(box){
+  const q=UR.qs[UR.i],N=UR.qs.length,U=q.u,F=UR.f;
+  const pads=U.map((u,i)=>`<div class="upad ${i===q.to?'t':''}">${u.toUpperCase()}</div>`).join('');
+  const ask=q.typ==='jump'?`Jump <em>${U[q.from].toUpperCase()}</em> → <em>${U[q.to].toUpperCase()}</em> : × or ÷ ?`:`<em>${uFmt(q.v)} ${U[q.from]}</em> = ? <em>${U[q.to]}</em>`;
+  const panel=p=>`<div class="fh"><b>${hesc(F.names[p])}</b><span class="fhs">${uFHs(p)}</span></div>
+    <div class="uask">${ask}</div>
+    <div class="ubd"><div class="uch"><span>${UCH[UC.ch]}</span></div><div class="upads">${pads}</div><div class="uwave"></div></div>
+    <div class="fgrid uoptw">${q.opts.map((o,i)=>`<button class="xopt" data-u="ans" data-p="${p}" data-v="${i}" disabled><span class="t">${o}${q.typ==='val'?' '+U[q.to]:''}</span></button>`).join('')}</div>
+    <div class="ff"></div>`;
+  box.innerHTML=`<div class="ftf"><div class="fp top" data-p="1">${panel(1)}</div><div class="fmid"><button class="xbtn sm" data-u="replay">🔁 Watch again</button><button class="xbtn sm" data-u="exit">✕ Quit</button></div><div class="fp bot" data-p="0">${panel(0)}</div></div>`;
+  uHop();
+}
+const uFHs=p=>{const F=UR.f;return `Q${UR.i+1}/${UR.qs.length} · ${F.streak[p]>=2?'🔥'+F.streak[p]+' · ':''}⭐ ${F.score[p]}`;};
+function uAnsF(p,i){
+  const q=UR.qs[UR.i],F=UR.f;q.fa=q.fa||[null,null];if(q.fa[p])return;
+  const ok=q.opts[i]===q.ans;let pts;
+  if(ok){F.streak[p]++;F.best[p]=Math.max(F.best[p],F.streak[p]);pts=10+Math.min(10,2*(F.streak[p]-1));sGood();}else{F.streak[p]=0;pts=-5;sBad();}
+  F.score[p]+=pts;q.fa[p]={i,ok,pts};
+  const pan=document.querySelector(`.fp[data-p="${p}"]`);
+  pan.querySelectorAll('.xopt').forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add(ok?'right':'wrong');});
+  pan.querySelector('.ff').textContent=ok?'✅ +'+pts:'❌ '+pts;
+  document.querySelectorAll('.fp').forEach(x=>{x.querySelector('.fhs').textContent=uFHs(+x.dataset.p);});
+  if(q.fa[0]&&q.fa[1]){
+    document.querySelectorAll('.fp .xopt').forEach(b=>{if(q.opts[+b.dataset.v]===q.ans)b.classList.add('right');});
+    document.querySelectorAll('.fp .ff').forEach(f=>{f.innerHTML+='<br><small>Answer: '+q.ans+(q.typ==='val'?' '+q.u[q.to]:'')+'</small>';});
+    uTm.push(setTimeout(()=>{if(UR.i>=UR.qs.length-1){uClear();UV='fboard';}else UR.i++;uRender();},2300));
+  }
+}
+function uAct(a,v,p){
   if(a==='close'){uClear();$('#unitOv').hidden=true;UR=null;UM=null;return;}
   if(a==='setup'){UM=null;UV='setup';uRender();return;}
   if(['fam','lvl','n','typ','ch','pl'].includes(a)){UC[a]=(a==='fam'||a==='typ')?v:Number(v);lsSet(UK,UC);uRender();return;}
   if(a==='turbo'){UC.turbo=!UC.turbo;lsSet(UK,UC);uRender();return;}
   if(a==='mpgo'&&UM){UR={qs:mpQs(UM),i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
-  if(a==='start'||a==='again'){const qs=Array.from({length:UC.n},()=>uQ(UC));UM=UC.pl>1?mpStart(UC.pl,qs):null;UR={qs:UM?mpQs(UM):qs,i:0,score:0,streak:0,best:0};UV='play';uRender();return;}
-  if(a==='replay'){if(UR&&!UR.qs[UR.i].done)uHop();return;}
-  if(a==='ans'){uAns(Number(v));return;}
+  if(a==='start'||a==='again'){const qs=Array.from({length:UC.n},()=>uQ(UC));UM=mpTurn(UC.pl)?mpStart(UC.pl,qs):null;UR={qs:UM?mpQs(UM):qs,i:0,score:0,streak:0,best:0};if(UC.pl===9)UR.f=mpF();UV='play';uRender();return;}
+  if(a==='replay'){if(UR&&!UR.qs[UR.i].done&&!(UR.qs[UR.i].fa&&(UR.qs[UR.i].fa[0]||UR.qs[UR.i].fa[1])))uHop();return;}
+  if(a==='ans'){if(UR.f)uAnsF(+p,+v);else uAns(Number(v));return;}
   if(a==='next'){if(UR.i>=UR.qs.length-1){uClear();if(UM){UV=mpPush(UM,UR.score,UR.qs.filter(q=>q.ok).length,UR.qs.length)?'handoff':'board';}else UV='result';}else UR.i++;uRender();$('#unitBox').scrollTop=0;return;}
-  if(a==='exit'){if(UM||!(UR&&UR.qs.some(q=>q.done))){UM=null;UV='setup';uClear();uRender();}else{UV='result';uClear();uRender();}return;}
+  if(a==='exit'){if(UR&&UR.f){if(!confirm('Quit this game?'))return;UM=null;UV='setup';uClear();uRender();return;}if(UM||!(UR&&UR.qs.some(q=>q.done))){UM=null;UV='setup';uClear();uRender();}else{UV='result';uClear();uRender();}return;}
 }
 function uOpen(){UM=null;UC=uDef();UV='setup';UR=null;$('#unitOv').hidden=false;uRender();$('#unitBox').scrollTop=0;}
-$('#unitBox').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)uAct(b.dataset.u,b.dataset.v);});
+$('#unitBox').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b&&!b.disabled)uAct(b.dataset.u,b.dataset.v,b.dataset.p);});
 
 /* ---------- Integer Quest: negative numbers ---------- */
 const IK='mathduel.int.cfg',IB='mathduel.int.best';
@@ -1986,6 +2091,7 @@ function iFly(q){
 }
 function iRender(){
   const box=$('#intBox');clearInterval(iTm);
+  box.classList.toggle('ftfm',IV==='play'&&!!IR&&!!IR.f);
   if(IV==='setup'){
     const best=lsGet(IB,{}),bs=best.s!=null?`<p class="xsub">🏆 Best: ${best.s} points</p>`:'';
     const chip=(k,v,l,on)=>`<button class="xchip" data-i="${k}" data-v="${v}" aria-pressed="${on!==undefined?on:String(IC[k])===String(v)}">${l}</button>`;
@@ -2006,6 +2112,9 @@ function iRender(){
     return;
   }
   if(IV==='result'){iResult(box);return;}
+  if(IV==='fboard'){const F=IR.f,qs=IR.qs;const miss=qs.filter(q=>q.fa&&q.fa.some(x=>x&&!x.ok));
+    box.innerHTML=mpBoardHTML('i',{res:[0,1].map(p=>({name:F.names[p],score:F.score[p],c:qs.filter(q=>q.fa&&q.fa[p]&&q.fa[p].ok).length,n:qs.length}))},'setup',miss.length?'<h4>Revise these</h4>'+miss.map(q=>`<div class="xrev"><div class="q">${q.t} = ${sg(q.ans)}</div>${q.exp}</div>`).join(''):'');mpFx();return;}
+  if(IV==='play'&&IR.f){iRenderF(box);return;}
   if(IV==='handoff'){box.innerHTML=mpHandoffHTML('i',IM);return;}
   if(IV==='board'){box.innerHTML=mpBoardHTML('i',IM,'setup');mpFx();return;}
   const q=IR.qs[IR.i],N=IR.qs.length;
@@ -2019,10 +2128,10 @@ function iAns(i){
   const q=IR.qs[IR.i];if(q.done)return;q.done=true;
   const ok=q.opts[i]===q.ans;q.ok=ok;
   if(ok){IR.streak++;IR.best=Math.max(IR.best,IR.streak);q.pts=10+Math.min(10,2*(IR.streak-1));IR.score+=q.pts;sGood();if(IR.streak>=3)uBurst(['🔥','⭐','✨','🎉']);}
-  else{IR.streak=0;q.pts=0;sBad();if(iCh())IR.hp--;}
+  else{IR.streak=0;q.pts=-5;IR.score-=5;sBad();if(iCh())IR.hp--;}
   document.querySelectorAll('#iopts .xopt').forEach((b,k)=>{b.disabled=true;if(q.opts[k]===q.ans)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
   const over=iCh()&&IR.hp<=0,last=IR.i===IR.qs.length-1;
-  $('#ifb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite'+(iCh()?' – you lost a ❤️':'')}</b><br>${q.exp}${iLine(q)}</div><button class="xbtn main" data-i="next">${over?'Game over – see result':last?'See my result':'Next ▶'}</button>`;
+  $('#ifb').innerHTML=`<div class="ufb ${ok?'ok':'no'}"><b>${ok?'✅ Correct! +'+q.pts:'❌ Not quite −5'+(iCh()?' – you lost a ❤️':'')}</b><br>${q.exp}${iLine(q)}</div><button class="xbtn main" data-i="next">${over?'Game over – see result':last?'See my result':'Next ▶'}</button>`;
   iFly(q);
   $('#ifb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
@@ -2044,7 +2153,32 @@ function iResult(box){
   <button class="xbtn main" data-i="again">Play again</button><button class="xbtn" data-i="setup">Change settings</button><button class="xbtn" data-i="close">◀ Home</button>`;
   if(acc>=70&&!lost)uBurst(['🎉','⭐','🚀','✨']);
 }
-function iAct(a,v){
+const iFHs=p=>{const F=IR.f;return `Q${IR.i+1}/${IR.qs.length} · ${F.streak[p]>=2?'🔥'+F.streak[p]+' · ':''}⭐ ${F.score[p]}`;};
+function iRenderF(box){
+  const q=IR.qs[IR.i],F=IR.f;
+  const panel=p=>`<div class="fh"><b>${hesc(F.names[p])}</b><span class="fhs">${iFHs(p)}</span></div>
+    <div class="xsub" style="text-align:center;margin:2px 0">${ITP[q.tp]}</div>
+    <div class="xq">${q.t} = ?</div>
+    <div class="fgrid">${q.opts.map((o,i)=>`<button class="xopt" data-i="ans" data-p="${p}" data-v="${i}"><span class="t">${sg(o)}</span></button>`).join('')}</div>
+    <div class="ff"></div>`;
+  box.innerHTML=`<div class="ftf"><div class="fp top" data-p="1">${panel(1)}</div><div class="fmid"><button class="xbtn sm" data-i="exit">✕ Quit</button></div><div class="fp bot" data-p="0">${panel(0)}</div></div>`;
+}
+function iAnsF(p,i){
+  const q=IR.qs[IR.i],F=IR.f;q.fa=q.fa||[null,null];if(q.fa[p])return;
+  const ok=q.opts[i]===q.ans;let pts;
+  if(ok){F.streak[p]++;F.best[p]=Math.max(F.best[p],F.streak[p]);pts=10+Math.min(10,2*(F.streak[p]-1));sGood();}else{F.streak[p]=0;pts=-5;sBad();}
+  F.score[p]+=pts;q.fa[p]={i,ok,pts};
+  const pan=document.querySelector(`.fp[data-p="${p}"]`);
+  pan.querySelectorAll('.xopt').forEach((b,k)=>{b.disabled=true;if(k===i)b.classList.add(ok?'right':'wrong');});
+  pan.querySelector('.ff').textContent=ok?'✅ +'+pts:'❌ '+pts;
+  document.querySelectorAll('.fp').forEach(x=>{x.querySelector('.fhs').textContent=iFHs(+x.dataset.p);});
+  if(q.fa[0]&&q.fa[1]){
+    document.querySelectorAll('.fp .xopt').forEach(b=>{if(q.opts[+b.dataset.v]===q.ans)b.classList.add('right');});
+    document.querySelectorAll('.fp .ff').forEach(f=>{f.innerHTML+='<br><small>Answer: '+sg(q.ans)+'</small>';});
+    IR.tm=setTimeout(()=>{if(!IR)return;if(IR.i>=IR.qs.length-1)IV='fboard';else IR.i++;iRender();},2300);
+  }
+}
+function iAct(a,v,p){
   if(a==='close'){clearInterval(iTm);$('#intOv').hidden=true;IR=null;IM=null;return;}
   if(a==='setup'){IM=null;IV='setup';iRender();return;}
   if(a==='tp'){const s=new Set(IC.tp);s.has(v)?s.delete(v):s.add(v);IC.tp=Object.keys(ITP).filter(k=>s.has(k));lsSet(IK,IC);iRender();return;}
@@ -2053,17 +2187,18 @@ function iAct(a,v){
   if(a==='start'||a==='again'){
     if(!IC.tp.length)return;
     const qs=shuffle(Array.from({length:IC.n},(_,k)=>iQ(IC.tp[k%IC.tp.length],IC.sz)));
-    IM=IC.pl>1?mpStart(IC.pl,qs):null;IR={qs:IM?mpQs(IM):qs,i:0,score:0,streak:0,best:0,hp:3};IV='play';iRender();return;}
+    IM=mpTurn(IC.pl)?mpStart(IC.pl,qs):null;IR={qs:IM?mpQs(IM):qs,i:0,score:0,streak:0,best:0,hp:3};if(IC.pl===9)IR.f=mpF();IV='play';iRender();return;}
   if(a==='mpgo'&&IM){IR={qs:mpQs(IM),i:0,score:0,streak:0,best:0,hp:3};IV='play';iRender();return;}
-  if(a==='ans'){iAns(Number(v));return;}
+  if(a==='ans'){if(IR.f)iAnsF(+p,+v);else iAns(Number(v));return;}
   if(a==='next'){
     const over=iCh()&&IR.hp<=0;
     if(over||IR.i>=IR.qs.length-1){if(IM)IV=mpPush(IM,IR.score,IR.qs.filter(q=>q.ok).length,IR.qs.length)?'handoff':'board';else IV='result';}else IR.i++;
     iRender();$('#intBox').scrollTop=0;return;}
+  if(a==='exit'&&IR&&IR.f){if(!confirm('Quit this game?'))return;clearTimeout(IR.tm);IV='setup';IR=null;iRender();return;}
   if(a==='exit'){IV=!IM&&IR&&IR.qs.some(q=>q.done)?'result':'setup';IM=null;iRender();return;}
 }
 function iOpen(){IM=null;IC=iDef();IV='setup';IR=null;$('#intOv').hidden=false;iRender();$('#intBox').scrollTop=0;}
-$('#intBox').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)iAct(b.dataset.i,b.dataset.v);});
+$('#intBox').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&!b.disabled)iAct(b.dataset.i,b.dataset.v,b.dataset.p);});
 
 /* ---------- landing page: every game is registered here ---------- */
 const GAMES=[
